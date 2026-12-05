@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e6cfcb;--ink:#2b2724;--sub:#6b6157;--char:#3a3633}
+:root{--bg:#e8c4c0;--ink:#2b2724;--sub:#6b6157;--char:#3a3633}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Maru Gothic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 h1{font-family:"Kiwi Maru",serif;font-weight:500;font-size:26px;margin:0 0 14px;text-align:center}
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
 .qbig{width:min(78vw,340px);aspect-ratio:1;margin:0 auto;cursor:pointer;display:grid;place-items:center}
 .qbig img{width:100%;height:100%;object-fit:contain}
 .close{min-height:48px;padding:8px 24px;border-radius:999px;border:2px solid var(--char);background:#fff;font:700 17px "Zen Maru Gothic",sans-serif;cursor:pointer;margin-top:12px}
-.papers{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.papers{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin-top:14px}.bgs i{border-radius:10px;width:34px;height:34px}.bgs button{min-width:56px;font-size:12px}#dress{background:rgba(255,255,255,.45);border-radius:18px;padding:4px 6px 10px;margin-top:10px}.dbtn{display:block;margin:12px auto 0;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--char);background:rgba(255,255,255,.6);font:700 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
 .papers button{border:0;background:none;display:grid;justify-items:center;gap:4px;font:700 14px "Zen Maru Gothic",sans-serif;color:var(--sub);cursor:pointer;min-width:64px;min-height:64px}
 .papers i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .papers button[aria-pressed=true]{color:var(--ink)}.papers button[aria-pressed=true] i{border-color:var(--char)}
@@ -63,10 +63,20 @@ button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
  </div>
 
  <p class="hint">名刺をタップしてもうら返せます</p>
+ <button class="dbtn" id="dressBtn" aria-expanded="false">🎨 きせかえ</button>
+ <div id="dress" hidden>
  <div class="papers" role="group" aria-label="名刺の紙をえらぶ">
   <button data-p="washi" aria-label="白い和紙ふう"><i style="background:#f6f2ea"></i>和紙</button>
   <button data-p="wood" aria-label="濃いめの木目"><i style="background:#c9945e"></i>木目</button>
   <button data-p="kraft" aria-label="クラフト紙"><i style="background:#ddb88f"></i>クラフト</button>
+ </div>
+ <div class="papers bgs" role="group" aria-label="背景の色をえらぶ">
+  <button data-c="#e8c4c0"><i style="background:#e8c4c0"></i>ピンク</button>
+  <button data-c="#f3e1de"><i style="background:#f3e1de"></i>うすピンク</button>
+  <button data-c="#d6a9ab"><i style="background:#d6a9ab"></i>ローズ</button>
+  <button data-c="#cdb2c0"><i style="background:#cdb2c0"></i>モーヴ</button>
+  <button data-c="#e9dccb"><i style="background:#e9dccb"></i>ベージュ</button>
+ </div>
  </div>
  <button class="big" id="bigBtn">QRを大きく見せる</button>
 </main>
@@ -94,6 +104,10 @@ $('#qP').onclick=()=>qr(false);$('#qL').onclick=()=>qr(true);$('#qBox').onclick=
 function paper(n){if(!['washi','wood','kraft'].includes(n))n='washi';$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.querySelectorAll('.papers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));try{localStorage.setItem('paper',n)}catch(e){}}
 document.querySelectorAll('.papers button').forEach(b=>b.onclick=()=>paper(b.dataset.p));
 let saved='washi';try{saved=localStorage.getItem('paper')||'washi'}catch(e){}paper(saved);
+function bg(c){const ok=['#e8c4c0','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'];if(!ok.includes(c))c=ok[0];document.documentElement.style.setProperty('--bg',c);document.querySelector('meta[name=theme-color]').content=c;document.querySelectorAll('.bgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('bg',c)}catch(e){}}
+document.querySelectorAll('.bgs button').forEach(b=>b.onclick=()=>bg(b.dataset.c));
+let sbg='';try{sbg=localStorage.getItem('bg')||''}catch(e){}bg(sbg);
+$('#dressBtn').onclick=()=>{const d=$('#dress');d.hidden=!d.hidden;$('#dressBtn').setAttribute('aria-expanded',!d.hidden)};
 $('#closeBtn').onclick=()=>$('#sheet').classList.remove('on');
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
 </script>

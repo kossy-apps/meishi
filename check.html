@@ -65,7 +65,7 @@ function ask(i){const [q,s]=Q[i];page(`<div class="no">${i+1} / ${Q.length}</div
 function result(){const n=ans.reduce((a,b)=>a+b,0);
  const lv=n>=4?['見直しで、ぐっと<br>安くなるかも！','🌱🌱🌱']:n>=2?['少し見直すと、<br>お得になりそう','🌱🌱']:['今のままでも<br>なかなかバッチリ！','🌱'];
  const tips=ans.map((a,i)=>a?`<li>${T[i]}</li>`:'').filter(Boolean).slice(0,3).join('')||'<li>毎年いちど、明細をながめるだけでも安心です</li>';
- page(`<div class="no">けっか</div><div class="meter">${lv[1]}</div><h2 style="text-align:center;font-size:23px;margin:2px 0 8px">${lv[0]}</h2><p style="font-size:15px;margin-bottom:6px">こんなヒントがあります</p><ul class="tips">${tips}</ul><p class="note">※だいたいの目安です。お得になるかは、使い方や契約によってちがいます。</p><div class="btns" style="grid-template-columns:1fr 1fr;gap:8px"><button id="again" style="font-size:16px;min-height:50px">もういちど</button><button class="main" id="about" style="font-size:16px;min-height:50px">お得情報へ</button></div>`);
+ page(`<div class="no">けっか</div><div class="meter">${lv[1]}</div><h2 style="text-align:center;font-size:23px;margin:2px 0 8px">${lv[0]}</h2><p style="font-size:15px;margin-bottom:6px">こんなヒントがあります</p><ul class="tips">${tips}</ul><p class="note">※だいたいの目安です。お得になるかは、使い方や契約によってちがいます。</p><div class="btns" style="grid-template-columns:1fr 1fr;gap:8px"><button id="again" style="font-size:16px;min-height:50px">もういちど</button><button class="main" id="about" style="font-size:16px;min-height:50px">役立つことへ</button></div>`);
  document.getElementById('again').onclick=start;document.getElementById('about').onclick=()=>location.href='otoku.html'}
 start();
 </script>

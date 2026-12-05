@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>コッシーのこと</title>
 <meta name="description" content="こしだ えみ（コッシ〜）の自己紹介です。">
-<meta name="theme-color" content="#d5b5b1">
+<meta name="theme-color" content="#e0c7c4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#d5b5b1;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2}
+:root{--bg:#e0c7c4;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.8 "Zen Maru Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
@@ -120,7 +120,7 @@ let x0=null;const bk=document.getElementById('book');
 bk.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 bk.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-try{const c=localStorage.getItem('bg');if(['#d5b5b1','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'].includes(c))document.documentElement.style.setProperty('--bg',c)}catch(e){}
+try{const c=localStorage.getItem('bg');if(['#e0c7c4','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'].includes(c))document.documentElement.style.setProperty('--bg',c)}catch(e){}
 show(0);
 </script>
 </body>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>コッシーのこと</title>
+<meta name="description" content="こしだ えみ（コッシ〜）の自己紹介です。">
+<meta name="theme-color" content="#e8c4c0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8c4c0;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.8 "Zen Maru Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.book{position:relative;width:100%;max-width:480px;flex:1;min-height:520px;max-height:720px}
+.page{position:absolute;inset:0;background:var(--paper);border-radius:14px;box-shadow:0 10px 26px rgba(40,30,20,.2);padding:30px 26px 26px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.page::before{content:"";position:absolute;inset:10px;border:2px solid var(--char);border-radius:10px;pointer-events:none;opacity:.8}
+.page.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.page.back{transform:translateX(-30px)}
+.no{font-size:14px;color:var(--sub);font-weight:700}
+h1,h2{font-family:"Kiwi Maru",serif;font-weight:500;line-height:1.35;margin:6px 0 16px}
+h1{font-size:34px}h2{font-size:28px}
+p{margin:0 0 14px}
+.big{font-size:22px;font-weight:700}
+.center{text-align:center;margin:auto 0}
+.ring{width:150px;height:150px;border-radius:50%;background:var(--char);display:grid;place-items:center;margin:8px auto 18px;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--char)}
+.ring span{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:"Kiwi Maru",serif;font-size:22px;line-height:1.25;text-align:center}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:4px 0 14px;border:2px solid var(--char)}
+.can{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.can li{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--char);border-radius:14px;padding:12px 14px;font-weight:700;font-size:20px;line-height:1.4}
+.can b{font-size:30px}
+.qr{width:170px;height:170px;margin:4px auto 6px;display:block;background:#fff;padding:6px;border-radius:8px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+a.btn,button.nav{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:2px solid var(--char);font:700 17px "Zen Maru Gothic",sans-serif;text-decoration:none;color:var(--ink);background:#fff;cursor:pointer}
+a.btn.main{background:var(--char);color:#fff}
+.bar{width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+button.nav{flex:1;background:rgba(255,255,255,.7)}
+button.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(58,54,51,.3)}
+.dots i.on{background:var(--char)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
+.foot{font-size:13px;color:var(--sub);margin-top:10px}
+.foot a{color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.page,.page.on{transition:none}}
+</style>
+</head>
+<body>
+<div class="book" id="book" aria-live="polite">
+
+ <section class="page on" aria-label="1ページ目">
+  <div class="no">1 / 5</div>
+  <div class="center">
+   <div class="ring"><span>こしだ<br>えみ</span></div>
+   <h1 style="text-align:center">はじめまして。</h1>
+   <p class="big" style="text-align:center">コッシーと<br>呼んでください。</p>
+  </div>
+ </section>
+
+ <section class="page" aria-label="2ページ目">
+  <div class="no">2 / 5</div>
+  <h2>めんどくさいこと、<br>好きなんです。</h2>
+  <p>みんなが「めんどくさいな」と思うことを、楽しいと思えるのが、わたしのいいところです。</p>
+  <p>細かい設定も、ややこしい手続きも、ひとつずつ、ていねいに。</p>
+ </section>
+
+ <section class="page" aria-label="3ページ目">
+  <div class="no">3 / 5</div>
+  <h2>庭の石畳も、<br>手づくりです。</h2>
+  <img class="photo" src="stone.jpg" alt="手づくりした庭の石畳">
+  <p>ひとつずつ石を並べて作りました。<br>コッシーの腰は無事です（笑）</p>
+ </section>
+
+ <section class="page" aria-label="4ページ目">
+  <div class="no">4 / 5</div>
+  <h2>こんなこと、<br>お手伝いできます。</h2>
+  <ul class="can">
+   <li><b>📱</b>スマホの見直し</li>
+   <li><b>🧩</b>お仕事をラクにするアプリづくり</li>
+   <li><b>📋</b>いろいろな制度のご案内</li>
+  </ul>
+  <p style="margin-top:14px">「こんなこと、できる？」も、気軽に聞いてくださいね。</p>
+ </section>
+
+ <section class="page" aria-label="5ページ目">
+  <div class="no">5 / 5</div>
+  <h2 style="text-align:center">ご縁に感謝。</h2>
+  <img class="qr" src="line_qr.png" alt="LINEで友だち追加するQRコード">
+  <p style="text-align:center;font-size:15px;margin-bottom:12px">LINEで気軽にどうぞ</p>
+  <div class="btns">
+   <a class="btn main" href="https://line.me/ti/p/FgGsztdG7S" rel="noopener">💬 LINEで友だちになる</a>
+   <a class="btn" href="./">🪪 名刺にもどる</a>
+  </div>
+ </section>
+
+</div>
+<div class="bar">
+ <button class="nav" id="prev" disabled>← もどる</button>
+ <div class="dots" id="dots" aria-hidden="true"></div>
+ <button class="nav" id="next">つぎへ →</button>
+</div>
+<p class="foot">左右にめくっても進めます</p>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];let i=0;
+const dots=document.getElementById('dots');pages.forEach(()=>dots.append(document.createElement('i')));
+function show(n){if(n<0||n>=pages.length)return;pages.forEach((p,k)=>{p.classList.toggle('on',k===n);p.classList.toggle('back',k<n)});i=n;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===pages.length-1;
+ [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+let x0=null;const bk=document.getElementById('book');
+bk.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+bk.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+try{const c=localStorage.getItem('bg');if(['#e8c4c0','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'].includes(c))document.documentElement.style.setProperty('--bg',c)}catch(e){}
+show(0);
+</script>
+</body>
+</html>

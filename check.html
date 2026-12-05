@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スマホ代かんたんチェック｜コッシー</title>
+<meta name="description" content="6つの質問に答えるだけで、スマホ代を見直すヒントがわかる無料のチェックです。">
+<meta name="theme-color" content="#e0c7c4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e0c7c4;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2;--leaf:#7fae5a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.8 "Yomogi","Kiwi Maru",sans-serif;-webkit-text-stroke:.9px currentColor;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.book{position:relative;width:100%;max-width:480px;flex:1;min-height:520px;max-height:720px}
+.page{position:absolute;inset:0;overflow-y:auto;background:var(--paper);border-radius:14px;box-shadow:0 10px 26px rgba(40,30,20,.2);padding:30px 26px 26px;display:none;flex-direction:column}
+.page.on{display:flex;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.page::before{content:"";position:absolute;inset:8px;background:url(frame.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+.no{font-size:14px;color:var(--sub)}
+h1,h2{font-weight:400;line-height:1.4;margin:6px 0 16px;-webkit-text-stroke:1.5px currentColor}
+h1{font-size:34px}h2{font-size:27px}
+p{margin:0 0 12px}
+.center{text-align:center;margin:auto 0}
+.btns{display:grid;gap:12px;margin-top:auto}
+button{font:inherit;color:var(--ink);-webkit-text-stroke:1px currentColor;min-height:58px;border-radius:999px;border:2px solid var(--char);background:#fff;font-size:21px;cursor:pointer}
+button.main{background:var(--char);color:#fff}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.bar{height:10px;background:#eadfd6;border-radius:99px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.meter{font-size:30px;letter-spacing:4px;text-align:center;margin:0}
+.tips{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:7px}
+.tips li{background:#fff;border:2px solid var(--char);border-radius:12px;padding:6px 12px;font-size:15px;line-height:1.5}
+.note{font-size:13px;color:var(--sub);-webkit-text-stroke:0;line-height:1.6}
+a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.page.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="book" id="book" aria-live="polite"></div>
+<script>
+const Q=[
+ ['スマホ代は、1人あたり<br>月5,000円より多い？','わからなくても、だいたいでOK'],
+ ['毎月のデータ（ギガ）、<br>使い切っていない？','または「どれくらい使っているかわからない」'],
+ ['今のプランに、<br>2年以上そのまま？','契約してから一度も変えていない'],
+ ['家のネットとスマホ、<br>別々の会社？','光回線などとセットにしていない'],
+ ['使っていない<br>有料オプションや<br>サブスクがあるかも？','留守電・補償・動画など'],
+ ['家族のスマホ代、<br>まとめて把握していない？','だれが・いくら払っているか']
+];
+const T=[
+ '料金の安いプラン（サブブランドや格安SIM）にすると、下がることが多いです',
+ '使う量に合わせて、ギガの少ないプランにできるかもしれません',
+ 'プランは数年でどんどん変わります。今のプランが一番お得とは限りません',
+ 'ネットとスマホを同じ会社にすると、割引になることがあります',
+ '毎月の明細を見て、使っていないものを外すだけで下がることも',
+ '家族まとめての割引や、一人ずつの見直しで差が出やすいです'
+];
+let ans=[];const book=document.getElementById('book');
+function page(html){book.innerHTML='<section class="page on">'+html+'</section>'}
+function start(){ans=[];page(`<div class="center"><h1 style="text-align:center">スマホ代<br>かんたんチェック</h1><p style="text-align:center">6つの質問に<br>「はい」「いいえ」で答えるだけ。<br>1分でおわります🌱</p></div><div class="btns"><button class="main" id="go">はじめる</button></div><p class="note" style="margin-top:12px;text-align:center">入れた答えは、どこにも送られません。</p>`);document.getElementById('go').onclick=()=>ask(0)}
+function ask(i){const [q,s]=Q[i];page(`<div class="no">${i+1} / ${Q.length}</div><div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div><h2>${q}</h2><p class="note">${s}</p><div class="btns"><button class="main" data-a="1">はい</button><button data-a="0">いいえ</button>${i?'<button data-b="1" style="border:0;background:none;min-height:44px;font-size:16px">← ひとつもどる</button>':''}</div>`);
+ book.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.a;i+1<Q.length?ask(i+1):result()});
+ const bk=book.querySelector('[data-b]');if(bk)bk.onclick=()=>ask(i-1)}
+function result(){const n=ans.reduce((a,b)=>a+b,0);
+ const lv=n>=4?['見直しで、ぐっと<br>安くなるかも！','🌱🌱🌱']:n>=2?['少し見直すと、<br>お得になりそう','🌱🌱']:['今のままでも<br>なかなかバッチリ！','🌱'];
+ const tips=ans.map((a,i)=>a?`<li>${T[i]}</li>`:'').filter(Boolean).slice(0,3).join('')||'<li>毎年いちど、明細をながめるだけでも安心です</li>';
+ page(`<div class="no">けっか</div><div class="meter">${lv[1]}</div><h2 style="text-align:center;font-size:23px;margin:2px 0 8px">${lv[0]}</h2><p style="font-size:15px;margin-bottom:6px">こんなヒントがあります</p><ul class="tips">${tips}</ul><p class="note">※だいたいの目安です。お得になるかは、使い方や契約によってちがいます。</p><div class="btns" style="grid-template-columns:1fr 1fr"><button id="again" style="font-size:17px">もういちど</button><button class="main" id="about" style="font-size:17px">コッシーのこと</button></div>`);
+ document.getElementById('again').onclick=start;document.getElementById('about').onclick=()=>location.href='about.html'}
+start();
+</script>
+</body>
+</html>

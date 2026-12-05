@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#e6cfcb">
 <link rel="apple-touch-icon" href="front.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e8c4c0;--ink:#2b2724;--sub:#6b6157;--char:#3a3633}
 *{box-sizing:border-box}
@@ -42,6 +42,11 @@ button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
 .papers i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .papers button[aria-pressed=true]{color:var(--ink)}.papers button[aria-pressed=true] i{border-color:var(--char)}
 @media (prefers-reduced-motion:reduce){.paper.turn{animation:none}}
+
+/* 手書き風で統一 */
+body,button,a,h1,h2,p,li,.big,.no,.foot,.hint,.plab{font-family:"Yomogi","Zen Maru Gothic",sans-serif!important}
+body{-webkit-text-stroke:.35px currentColor}
+button,a.btn,.can li{-webkit-text-stroke:.5px currentColor}
 </style>
 </head>
 <body>

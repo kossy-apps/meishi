@@ -45,6 +45,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #7fae5a;outline-offset:2p
 .foot{font-size:13px;color:var(--sub);margin-top:10px}
 .foot a{color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.page,.page.on{transition:none}}
+
+/* 手書き風で統一 */
+body,button,a,h1,h2,p,li,.big,.no,.foot,.hint,.plab{font-family:"Yomogi","Zen Maru Gothic",sans-serif!important}
+body{-webkit-text-stroke:.35px currentColor}
+button,a.btn,.can li{-webkit-text-stroke:.5px currentColor}
 </style>
 </head>
 <body>

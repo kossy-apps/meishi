@@ -76,6 +76,22 @@ button.nav{white-space:nowrap;font-size:15px;min-width:0;padding:6px 8px}
  a.btn{min-height:46px}
  .me{gap:6px}.me li{font-size:15px;padding:5px 10px;line-height:1.35}.me b{font-size:20px}
 }
+/* 余白をそろえる：左右同じ・中身は上下のまんなか */
+body{height:100vh;height:100dvh}
+.book{min-height:0}
+.page{padding:40px 30px!important}
+.no{position:absolute;top:19px;left:0;right:0;text-align:center;line-height:1.2}
+.in{margin:auto 0;width:100%;flex:none;display:flow-root}
+.in>:first-child{margin-top:0}
+.in>:last-child{margin-bottom:0}
+.in>.center{margin:0}
+.in>h2{text-align:center}
+.in>h2+p[style*="var(--sub)"]{text-align:center}
+.btns{margin-top:0}
+.photo{max-height:22vh}
+.pola{width:min(42%,19vh)}
+.in>p[style*="margin:14px 0 2px"],.in>p.big[style*="font-size:21px"]{text-align:center}
+@media (max-height:620px){.photo{max-height:19vh}.pola{width:min(36%,17vh)}.pola figcaption{font-size:11px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -83,24 +99,29 @@ button.nav{white-space:nowrap;font-size:15px;min-width:0;padding:6px 8px}
 
  <section class="page on" aria-label="1ページ目">
   <div class="no">1 / 8</div>
+  <div class="in">
   <div class="center">
    <img class="ringimg" src="ring.png" alt="こしだ えみ（コッシ〜です）">
    <h1 style="text-align:center">はじめまして<svg class="sprout" viewBox="0 0 40 40" aria-label="。" role="img"><path d="M20 38c0-8 0-14 1-20" fill="none" stroke="#3a3633" stroke-width="3.4" stroke-linecap="round"/><path d="M20 20C17 9 9 6 3 8c1 8 8 13 17 12z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 18c3-9 10-12 16-10-1 7-8 12-16 10z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/></svg></h1>
    <p class="big" style="text-align:center">コッシーと<br>呼んでください。</p>
    <p style="text-align:center;font-size:15px;color:var(--sub);line-height:1.7;margin-top:14px"><i class="w">お時間のあるときに、</i><i class="w">ゆっくりめくってもらえたら</i><i class="w">うれしいです☕</i></p>
   </div>
+  </div>
  </section>
 
  <section class="page" aria-label="2ページ目">
   <div class="no">2 / 8</div>
+  <div class="in">
   <h2>めんどくさいこと、<br>好きなんです。</h2>
-  <p>みんなが「めんどくさいな」と思うことを、楽しいと思えるのが、わたしのいいところです。</p>
-  <p>細かい設定も、ややこしい手続きも、ひとつずつ、ていねいに。</p>
-  <p class="big" style="margin-top:auto;text-align:center;font-size:28px;line-height:1.5;border-top:2px dashed rgba(58,54,51,.35);padding-top:18px">めんどうは、<br>楽しいの入り口。</p>
+  <p><i class="w">みんなが</i><i class="w">「めんどくさいな」と</i><i class="w">思うことを、</i><i class="w">楽しいと思えるのが、</i><i class="w">わたしの</i><i class="w">いいところです。</i></p>
+  <p><i class="w">細かい設定も、</i><i class="w">ややこしい手続きも、</i><i class="w">ひとつずつ、</i><i class="w">ていねいに。</i></p>
+  <p class="big" style="margin-top:22px;text-align:center;font-size:28px;line-height:1.5;border-top:2px dashed rgba(58,54,51,.35);padding-top:18px">めんどうは、<br>楽しいの入り口。</p>
+  </div>
  </section>
 
  <section class="page" aria-label="3ページ目">
   <div class="no">3 / 8</div>
+  <div class="in">
   <h2>庭の石畳も、<br>手づくりです。</h2>
   <img class="photo" src="stone_wide.jpg" alt="手づくりした庭の石畳">
   <div class="polas">
@@ -108,22 +129,26 @@ button.nav{white-space:nowrap;font-size:15px;min-width:0;padding:6px 8px}
    <figure class="pola" style="--r:4deg"><img src="garden_top.jpg" alt="上から見た庭と石畳"><figcaption>上から見ると…</figcaption></figure>
   </div>
   <p>ひとつずつ石を並べて作りました。<br>コッシーの腰は無事です（笑）</p>
+  </div>
  </section>
 
  <section class="page" aria-label="4ページ目">
   <div class="no">4 / 8</div>
+  <div class="in">
   <h2>こんなこと、<br>お手伝いできます。</h2>
   <p style="font-size:16px;line-height:1.6;margin:-6px 0 12px;-webkit-text-stroke:1.1px currentColor"><i class="w">むずかしそうなことを</i><i class="w">「できるかも！」に</i><i class="w">変える一歩を、</i><i class="w">お手伝いします。</i></p>
   <ul class="can">
    <li><b>📱</b>スマホの見直し</li>
-   <li><b>🧩</b>お仕事や生活を楽にするアプリ作り</li>
+   <li><b>🧩</b><span><i class="w">お仕事や生活を</i><i class="w">楽にする</i><i class="w">アプリ作り</i></span></li>
    <li><b>📋</b>いろいろな制度のご案内</li>
   </ul>
-  <p style="margin-top:14px">「こんなこと、できる？」も、気軽に聞いてくださいね。</p>
+  <p style="margin-top:14px"><i class="w">「こんなこと、</i><i class="w">できる？」も、</i><i class="w">気軽に</i><i class="w">聞いてくださいね。</i></p>
+  </div>
  </section>
 
  <section class="page" aria-label="5ページ目">
   <div class="no">5 / 8</div>
+  <div class="in">
   <h2>こんな人です。</h2>
   <ul class="can me">
    <li><b>🌷</b><span>趣味<br><i class="w">ガーデニング・</i><i class="w">カラオケ</i></span></li>
@@ -133,29 +158,35 @@ button.nav{white-space:nowrap;font-size:15px;min-width:0;padding:6px 8px}
   </ul>
   <p style="margin:14px 0 2px;font-size:15px;color:var(--sub)">座右の銘</p>
   <p class="big" style="font-size:21px;line-height:1.6;margin:0"><i class="w">為せば成る</i>　<i class="w">為さねば成らぬ</i>　<i class="w">何事も</i></p>
+  </div>
  </section>
 
  <section class="page" aria-label="看護師になったわけ">
   <div class="no">6 / 8</div>
+  <div class="in">
   <h2 style="margin-bottom:0;font-size:26px"><i class="w">ちょっと、</i><i class="w">まじめな話。</i></h2>
   <p style="font-size:14px;color:var(--sub);margin-bottom:8px">〜 看護師になったわけ 〜</p>
   <p class="big" style="text-align:center;font-size:19px;line-height:1.5;margin:4px 0 10px;border-top:2px dashed rgba(58,54,51,.35);border-bottom:2px dashed rgba(58,54,51,.35);padding:8px 0">困っている人を助けたい。<br>人を癒せる人になりたい。</p>
   <p class="fp">そう思って、看護師になりました。</p>
-  <p class="fp">今もその気持ちは変わりません。体のことだけでなく、暮らしやお金、スマホのことでも、困っている人の力になれたらうれしいです。</p>
+  <p class="fp"><i class="w">今も</i><i class="w">その気持ちは</i><i class="w">変わりません。</i><i class="w">体のことだけでなく、</i><i class="w">暮らしやお金、</i><i class="w">スマホのことでも、</i><i class="w">困っている人の</i><i class="w">力になれたら</i><i class="w">うれしいです。</i></p>
+  </div>
  </section>
 
  <section class="page" aria-label="6ページ目">
   <div class="no">7 / 8</div>
+  <div class="in">
   <h2 style="margin-bottom:0;font-size:26px"><i class="w">もうひとつ、</i><i class="w">まじめな話。</i></h2>
   <p style="font-size:14px;color:var(--sub);margin-bottom:8px">〜 FPを取ったわけ 〜</p>
-  <p class="fp">子育てしながらも、がまんはしない。楽しく「お得」を探して暮らすうちに、お金の相談を受けることが増えました。</p>
+  <p class="fp"><i class="w">子育てしながらも、</i><i class="w">がまんはしない。</i><i class="w">楽しく「お得」を</i><i class="w">探して</i><i class="w">暮らすうちに、</i><i class="w">お金の相談を</i><i class="w">受けることが</i><i class="w">増えました。</i></p>
   <p class="big" style="text-align:center;font-size:19px;line-height:1.4;margin:2px 0 6px;border-top:2px dashed rgba(58,54,51,.35);border-bottom:2px dashed rgba(58,54,51,.35);padding:5px 0"><i class="w">まちがったことは、</i><i class="w">伝えたくない。</i></p>
-  <p class="fp">だから、FPの資格を取って、しっかり学びました。コツコツ工夫を重ねて、中古のわが家も手に入れました。</p>
-  <p class="big" style="text-align:center;font-size:18px;line-height:1.5;margin:auto 0 0"><i class="w">「無理かも」を</i><i class="w">「なんとかなるかも」に。</i><br>いっしょに考えます🌱</p>
+  <p class="fp"><i class="w">だから、</i><i class="w">FPの資格を取って、</i><i class="w">しっかり学びました。</i><i class="w">コツコツ</i><i class="w">工夫を重ねて、</i><i class="w">中古のわが家も</i><i class="w">手に入れました。</i></p>
+  <p class="big" style="text-align:center;font-size:18px;line-height:1.5;margin:16px 0 0"><i class="w">「無理かも」を</i><i class="w">「なんとかなるかも」に。</i><br>いっしょに考えます🌱</p>
+  </div>
  </section>
 
  <section class="page" aria-label="7ページ目">
   <div class="no">8 / 8</div>
+  <div class="in">
   <h2 style="text-align:center">ご縁に感謝。</h2>
   <p style="text-align:center;font-size:16px;margin:-8px 0 8px">最後まで読んでいただき、<br>ありがとうございます😊</p>
   <img class="qr" src="line_qr.png" alt="LINEで友だち追加するQRコード">
@@ -164,6 +195,7 @@ button.nav{white-space:nowrap;font-size:15px;min-width:0;padding:6px 8px}
    <a class="btn main" href="https://line.me/ti/p/FgGsztdG7S" rel="noopener">💬 LINEで友だちになる</a>
    <a class="btn" href="otoku.html">🌱 暮らしに役立つこと</a>
    <a class="btn" href="./">🪪 名刺にもどる</a>
+  </div>
   </div>
  </section>
 
@@ -187,7 +219,10 @@ bk.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 bk.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
 try{const c=localStorage.getItem('bg');if(['#e0c7c4','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'].includes(c))document.documentElement.style.setProperty('--bg',c)}catch(e){}
-show(0);
+function fit(){pages.forEach(p=>{const c=p.querySelector('.in');let z=1;c.style.zoom=1;
+ while(p.scrollHeight>p.clientHeight+1&&z>.7){z-=.02;c.style.zoom=z}})}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}
+show(0);fit();
 </script>
 </body>
 </html>

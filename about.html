@@ -7,7 +7,7 @@
 <meta name="description" content="こしだ えみ（コッシ〜）の自己紹介です。">
 <meta name="theme-color" content="#e8c4c0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e8c4c0;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2}
 *{box-sizing:border-box}
@@ -15,15 +15,16 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.8 "Zen Maru Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .book{position:relative;width:100%;max-width:480px;flex:1;min-height:520px;max-height:720px}
 .page{position:absolute;inset:0;background:var(--paper);border-radius:14px;box-shadow:0 10px 26px rgba(40,30,20,.2);padding:30px 26px 26px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .35s,transform .35s,visibility 0s .35s}
-.page::before{content:"";position:absolute;inset:10px;border:2px solid var(--char);border-radius:10px;pointer-events:none;opacity:.8}
+.page::before{content:"";position:absolute;inset:8px;background:url(frame.svg) 0 0/100% 100% no-repeat;pointer-events:none}
 .page.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
 .page.back{transform:translateX(-30px)}
 .no{font-size:14px;color:var(--sub);font-weight:700}
-h1,h2{font-family:"Kiwi Maru",serif;font-weight:500;line-height:1.35;margin:6px 0 16px}
-h1{font-size:34px}h2{font-size:28px}
+h1,h2{font-family:"Yomogi","Kiwi Maru",serif;font-weight:400;-webkit-text-stroke:.6px currentColor;line-height:1.35;margin:6px 0 16px}
+h1{font-size:40px}h2{font-size:32px}
 p{margin:0 0 14px}
-.big{font-size:22px;font-weight:700}
+.big{font-family:"Yomogi",sans-serif;font-size:26px;-webkit-text-stroke:.5px currentColor}
 .center{text-align:center;margin:auto 0}
+.ringimg{display:block;width:230px;max-width:70%;margin:0 auto 10px}
 .ring{width:150px;height:150px;border-radius:50%;background:var(--char);display:grid;place-items:center;margin:8px auto 18px;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--char)}
 .ring span{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:"Kiwi Maru",serif;font-size:22px;line-height:1.25;text-align:center}
 .photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:4px 0 14px;border:2px solid var(--char)}
@@ -52,7 +53,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #7fae5a;outline-offset:2p
  <section class="page on" aria-label="1ページ目">
   <div class="no">1 / 5</div>
   <div class="center">
-   <div class="ring"><span>こしだ<br>えみ</span></div>
+   <img class="ringimg" src="ring.png" alt="こしだ えみ（コッシ〜です）">
    <h1 style="text-align:center">はじめまして。</h1>
    <p class="big" style="text-align:center">コッシーと<br>呼んでください。</p>
   </div>

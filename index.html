@@ -50,13 +50,13 @@ button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
  <div class="seg" role="group" aria-label="おもて・うら"><button id="sF" aria-pressed="true">おもて</button><button id="sB" aria-pressed="false">うら</button></div>
 
  <div class="paper" id="front" role="img" aria-label="名刺のおもて。こしだ えみ、コッシ〜です、ご縁に感謝、プレーリーカードのQRコード">
-  <img class="base" id="fImg" src="front_kraft.jpg" alt="">
+  <img class="base" id="fImg" src="front_washi.jpg" alt="">
   <div class="pq" style="left:69.4%;top:36.5%"><img src="prairie_qr.svg" alt="プレーリーカードのQRコード"></div>
   <div class="plab" style="left:66.4%;width:27.5%;top:74%">プレーリーカード</div>
  </div>
 
  <div class="paper" id="back" hidden role="img" aria-label="名刺のうら。手づくりの石畳の写真とLINEのQRコード">
-  <img class="base" id="bImg" src="back_kraft.jpg" alt="">
+  <img class="base" id="bImg" src="back_washi.jpg" alt="">
   <div class="pq ph" style="left:20%;top:19%"><img src="stone.jpg" alt="手づくりの石畳"></div>
   <div class="pq" style="left:57.5%;top:19%"><img src="line_qr.png" alt="LINEのQRコード" onerror="this.replaceWith('LINEのQRは準備中です')"></div>
   <div class="plab" style="left:57.5%;width:21.5%;top:56%">LINE</div>
@@ -91,9 +91,9 @@ function qr(l){line=l;$('#qP').setAttribute('aria-pressed',!l);$('#qL').setAttri
 $('#qImg').onerror=()=>{if(line)$('#qT').textContent='LINEのQRは準備中です'};
 $('#bigBtn').onclick=()=>{qr(back);$('#sheet').classList.add('on')};
 $('#qP').onclick=()=>qr(false);$('#qL').onclick=()=>qr(true);$('#qBox').onclick=()=>qr(!line);
-function paper(n){if(!['washi','wood','kraft'].includes(n))n='kraft';$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.querySelectorAll('.papers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));try{localStorage.setItem('paper',n)}catch(e){}}
+function paper(n){if(!['washi','wood','kraft'].includes(n))n='washi';$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.querySelectorAll('.papers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));try{localStorage.setItem('paper',n)}catch(e){}}
 document.querySelectorAll('.papers button').forEach(b=>b.onclick=()=>paper(b.dataset.p));
-let saved='kraft';try{saved=localStorage.getItem('paper')||'kraft'}catch(e){}paper(saved);
+let saved='washi';try{saved=localStorage.getItem('paper')||'washi'}catch(e){}paper(saved);
 $('#closeBtn').onclick=()=>$('#sheet').classList.remove('on');
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
 </script>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>こしだ えみ（コッシ〜）の名刺</title>
+<meta name="description" content="こしだ えみ（コッシ〜）の名刺です。">
+<meta name="theme-color" content="#f6efe4">
+<link rel="apple-touch-icon" href="front.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe4;--ink:#2b2724;--sub:#6b6157;--char:#3a3633}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Maru Gothic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-family:"Kiwi Maru",serif;font-weight:500;font-size:26px;margin:0 0 14px;text-align:center}
+main{width:100%;max-width:520px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9dfd1;border-radius:999px;padding:5px;margin-bottom:14px}
+.seg button{min-height:52px;border:0;border-radius:999px;background:none;font:700 17px "Zen Maru Gothic",sans-serif;color:#555;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--char);color:#fff}
+button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
+.paper{position:relative;width:100%;aspect-ratio:717/434;border-radius:6px;box-shadow:0 8px 22px rgba(40,30,20,.22);overflow:hidden;cursor:pointer;background:#e3c1be}
+.paper[hidden]{display:none}
+.paper.turn{animation:turn .35s ease}
+@keyframes turn{from{transform:perspective(900px) rotateY(90deg)}to{transform:perspective(900px) rotateY(0)}}
+.base{position:absolute;inset:0;width:100%;height:100%}
+.pq{position:absolute;width:21.5%;aspect-ratio:1;background:#fff;display:grid;place-items:center;font-size:11px;text-align:center;color:#555}
+.pq img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{border-radius:10%;overflow:hidden}.ph img{object-fit:cover}
+.plab{position:absolute;text-align:center;font:700 clamp(9px,2.4vw,13px)/1 "Zen Maru Gothic",sans-serif;color:#222}
+.hint{text-align:center;font-size:14px;color:var(--sub);margin:12px 0 0}
+.big{display:block;margin:18px auto 0;min-height:52px;padding:10px 24px;border-radius:999px;border:2px solid var(--char);background:var(--char);color:#fff;font:700 17px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.sheet{position:fixed;inset:0;background:rgba(20,15,10,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.sheet.on{display:flex}
+.panel{background:#fff;border-radius:22px;padding:20px 18px;width:100%;max-width:420px;text-align:center}
+.panel h2{font-family:"Kiwi Maru",serif;font-weight:500;font-size:24px;margin:0 0 10px}
+.qbig{width:min(78vw,340px);aspect-ratio:1;margin:0 auto;cursor:pointer;display:grid;place-items:center}
+.qbig img{width:100%;height:100%;object-fit:contain}
+.close{min-height:48px;padding:8px 24px;border-radius:999px;border:2px solid var(--char);background:#fff;font:700 17px "Zen Maru Gothic",sans-serif;cursor:pointer;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.paper.turn{animation:none}}
+</style>
+</head>
+<body>
+<main>
+ <h1>こしだ えみ（コッシ〜）</h1>
+ <div class="seg" role="group" aria-label="おもて・うら"><button id="sF" aria-pressed="true">おもて</button><button id="sB" aria-pressed="false">うら</button></div>
+
+ <div class="paper" id="front" role="img" aria-label="名刺のおもて。こしだ えみ、コッシ〜です、ご縁に感謝、プレーリーカードのQRコード">
+  <img class="base" src="front.jpg" alt="">
+  <div class="pq" style="left:69.4%;top:36.5%"><img src="prairie_qr.svg" alt="プレーリーカードのQRコード"></div>
+  <div class="plab" style="left:66.4%;width:27.5%;top:74%">プレーリーカード</div>
+ </div>
+
+ <div class="paper" id="back" hidden role="img" aria-label="名刺のうら。手づくりの石畳の写真とLINEのQRコード">
+  <img class="base" src="back.jpg" alt="">
+  <div class="pq ph" style="left:20%;top:19%"><img src="stone.jpg" alt="手づくりの石畳"></div>
+  <div class="pq" style="left:57.5%;top:19%"><img src="line_qr.png" alt="LINEのQRコード" onerror="this.replaceWith('LINEのQRは準備中です')"></div>
+  <div class="plab" style="left:57.5%;width:21.5%;top:56%">LINE</div>
+ </div>
+
+ <p class="hint">名刺をタップしてもうら返せます</p>
+ <button class="big" id="bigBtn">QRを大きく見せる</button>
+</main>
+
+<div class="sheet" id="sheet">
+ <div class="panel">
+  <div class="seg" role="group" aria-label="QRコードをえらぶ"><button id="qP" aria-pressed="true">🪪 プレーリー</button><button id="qL" aria-pressed="false">💬 LINE</button></div>
+  <h2 id="qT">プレーリーカード</h2>
+  <div class="qbig" id="qBox"><img id="qImg" src="prairie_qr.svg" alt="QRコード"></div>
+  <p class="hint">QRをタップしても切りかわります</p>
+  <button class="close" id="closeBtn">とじる</button>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let back=false,line=false;
+function side(b){if(b===back)return;back=b;$('#front').hidden=b;$('#back').hidden=!b;$('#sF').setAttribute('aria-pressed',!b);$('#sB').setAttribute('aria-pressed',b);const p=b?$('#back'):$('#front');p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn')}
+$('#sF').onclick=()=>side(false);$('#sB').onclick=()=>side(true);
+$('#front').onclick=()=>side(true);$('#back').onclick=()=>side(false);
+function qr(l){line=l;$('#qP').setAttribute('aria-pressed',!l);$('#qL').setAttribute('aria-pressed',l);$('#qT').textContent=l?'LINEで友だちに':'プレーリーカード';$('#qImg').src=l?'line_qr.png':'prairie_qr.svg';$('#qImg').alt=l?'LINEのQRコード':'プレーリーカードのQRコード'}
+$('#qImg').onerror=()=>{if(line)$('#qT').textContent='LINEのQRは準備中です'};
+$('#bigBtn').onclick=()=>{qr(back);$('#sheet').classList.add('on')};
+$('#qP').onclick=()=>qr(false);$('#qL').onclick=()=>qr(true);$('#qBox').onclick=()=>qr(!line);
+$('#closeBtn').onclick=()=>$('#sheet').classList.remove('on');
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+</script>
+</body>
+</html>

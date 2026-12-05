@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#e6cfcb">
 <link rel="apple-touch-icon" href="front.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8c4c0;--ink:#2b2724;--sub:#6b6157;--char:#3a3633}
+:root{--bg:#d5b5b1;--ink:#2b2724;--sub:#6b6157;--char:#3a3633}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Zen Maru Gothic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 h1{font-family:"Kiwi Maru",serif;font-weight:500;font-size:26px;margin:0 0 14px;text-align:center}
@@ -44,9 +44,9 @@ button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.paper.turn{animation:none}}
 
 /* 手書き風で統一 */
-body,button,a,h1,h2,p,li,.big,.no,.foot,.hint,.plab{font-family:"Klee One","Zen Maru Gothic",sans-serif!important}
-body{font-weight:600;-webkit-text-stroke:.3px currentColor}
-button,a.btn,.can li{font-weight:600}
+body,button,a,h1,h2,p,li,.big,.no,.foot,.hint,.plab{font-family:"Yusei Magic","Zen Maru Gothic",sans-serif!important}
+body{font-weight:400}
+button,a.btn,.can li{font-weight:400}
 </style>
 </head>
 <body>
@@ -76,7 +76,7 @@ button,a.btn,.can li{font-weight:600}
   <button data-p="kraft" aria-label="クラフト紙"><i style="background:#ddb88f"></i>クラフト</button>
  </div>
  <div class="papers bgs" role="group" aria-label="背景の色をえらぶ">
-  <button data-c="#e8c4c0"><i style="background:#e8c4c0"></i>ピンク</button>
+  <button data-c="#d5b5b1"><i style="background:#d5b5b1"></i>ピンク</button>
   <button data-c="#f3e1de"><i style="background:#f3e1de"></i>うすピンク</button>
   <button data-c="#d6a9ab"><i style="background:#d6a9ab"></i>ローズ</button>
   <button data-c="#cdb2c0"><i style="background:#cdb2c0"></i>モーヴ</button>
@@ -110,7 +110,7 @@ $('#qP').onclick=()=>qr(false);$('#qL').onclick=()=>qr(true);$('#qBox').onclick=
 function paper(n){if(!['washi','wood','kraft'].includes(n))n='washi';$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.querySelectorAll('.papers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));try{localStorage.setItem('paper',n)}catch(e){}}
 document.querySelectorAll('.papers button').forEach(b=>b.onclick=()=>paper(b.dataset.p));
 let saved='washi';try{saved=localStorage.getItem('paper')||'washi'}catch(e){}paper(saved);
-function bg(c){const ok=['#e8c4c0','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'];if(!ok.includes(c))c=ok[0];document.documentElement.style.setProperty('--bg',c);document.querySelector('meta[name=theme-color]').content=c;document.querySelectorAll('.bgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('bg',c)}catch(e){}}
+function bg(c){const ok=['#d5b5b1','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'];if(!ok.includes(c))c=ok[0];document.documentElement.style.setProperty('--bg',c);document.querySelector('meta[name=theme-color]').content=c;document.querySelectorAll('.bgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('bg',c)}catch(e){}}
 document.querySelectorAll('.bgs button').forEach(b=>b.onclick=()=>bg(b.dataset.c));
 let sbg='';try{sbg=localStorage.getItem('bg')||''}catch(e){}bg(sbg);
 $('#dressBtn').onclick=()=>{const d=$('#dress');d.hidden=!d.hidden;$('#dressBtn').setAttribute('aria-expanded',!d.hidden)};

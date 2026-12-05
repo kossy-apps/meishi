@@ -53,14 +53,7 @@ li b{font-weight:400;-webkit-text-stroke:1.2px currentColor}
   <h2>⏰ 乗り換えは、めんどう。<br>でも時給にすると…？</h2>
   <p>たとえば、スマホ代が<b>月3,000円</b>下がって、手続きに<b>3時間</b>かかったとすると…</p>
   <p class="big-num">1年で36,000円 ÷ 3時間<br>＝ <span>時給 12,000円</span>！</p>
-  <p>あなたの場合で計算してみましょう。</p>
-  <div class="calc">
-   <label>今のスマホ代（月）<span><input id="c1" type="number" inputmode="numeric" min="0" placeholder="8000">円</span></label>
-   <label>見直したあと（月・目安）<span><input id="c2" type="number" inputmode="numeric" min="0" placeholder="3000">円</span></label>
-   <label>手続きにかかる時間<span><input id="c3" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="3">時間</span></label>
-  </div>
-  <div class="res" id="res">数字を入れると、ここに出ます</div>
-  <p class="note">※1年分で計算したかんたんな目安です。機種代・解約金・キャンペーンの条件などで変わります。</p>
+  <p class="note">※かんたんな目安です。機種代・解約金・キャンペーンの条件などで変わります。</p>
  </div>
 
  <div class="paper">
@@ -78,13 +71,6 @@ li b{font-weight:400;-webkit-text-stroke:1.2px currentColor}
   <a class="btn sub" href="./">🪪 名刺にもどる</a>
  </div>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-function calc(){const a=+$('c1').value,b=+$('c2').value,h=+$('c3').value;const r=$('res');
- if(!a||!$('c2').value||!h){r.textContent='数字を入れると、ここに出ます';return}
- const y=(a-b)*12;if(y<=0){r.textContent='今のプランでも、お得に使えていそうです🌱';return}
- const w=Math.round(y/h);r.innerHTML='1年で <b>'+y.toLocaleString()+'円</b> お得<br>時給にすると <b>'+w.toLocaleString()+'円</b>！'}
-['c1','c2','c3'].forEach(i=>$(i).addEventListener('input',calc));
-</script>
+
 </body>
 </html>

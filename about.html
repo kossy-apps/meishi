@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#e0c7c4;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2}
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.8 "Zen Maru Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .book{position:relative;width:100%;max-width:480px;flex:1;min-height:520px;max-height:720px}
 .page{position:absolute;inset:0;overflow-y:auto;background:var(--paper);border-radius:14px;box-shadow:0 10px 26px rgba(40,30,20,.2);padding:30px 26px 26px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .35s,transform .35s,visibility 0s .35s}
@@ -37,9 +37,9 @@ p{margin:0 0 14px}
 .can{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .can li{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--char);border-radius:14px;padding:12px 14px;font-weight:700;font-size:20px;line-height:1.4}
 .can b{font-size:30px}
-.qr{width:170px;height:170px;margin:4px auto 6px;display:block;background:#fff;padding:6px;border-radius:8px}
+.qr{width:min(170px,40vw);height:min(170px,40vw);margin:4px auto 6px;display:block;background:#fff;padding:6px;border-radius:8px}
 .btns{display:flex;flex-direction:column;gap:10px;margin-top:auto}
-a.btn,button.nav{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:2px solid var(--char);font:700 17px "Zen Maru Gothic",sans-serif;text-decoration:none;color:var(--ink);background:#fff;cursor:pointer}
+a.btn,button.nav{display:flex;text-align:center;padding:6px 14px;line-height:1.35;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:2px solid var(--char);font:700 17px "Zen Maru Gothic",sans-serif;text-decoration:none;color:var(--ink);background:#fff;cursor:pointer}
 a.btn.main{background:var(--char);color:#fff}
 .bar{width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 button.nav{flex:1;background:rgba(255,255,255,.7)}
@@ -56,6 +56,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #7fae5a;outline-offset:2p
 body,button,a,h1,h2,p,li,.big,.no,.foot,.hint,.plab{font-family:"Yomogi","Kiwi Maru",sans-serif!important}
 body{font-weight:400;-webkit-text-stroke:.9px currentColor}
 button,a.btn,.can li{font-weight:400;-webkit-text-stroke:1px currentColor}
+button.nav{white-space:nowrap;font-size:15px;min-width:0;padding:6px 8px}
+.bar{gap:6px}.dots{gap:5px}.dots i{width:8px;height:8px}
+.btns{gap:8px}
 </style>
 </head>
 <body>
@@ -118,7 +121,7 @@ button,a.btn,.can li{font-weight:400;-webkit-text-stroke:1px currentColor}
   <p style="text-align:center;font-size:15px;margin-bottom:12px">LINEで気軽にどうぞ</p>
   <div class="btns">
    <a class="btn main" href="https://line.me/ti/p/FgGsztdG7S" rel="noopener">💬 LINEで友だちになる</a>
-   <a class="btn" href="otoku.html">🎁 コッシーからのお得情報</a>
+   <a class="btn" href="otoku.html">🎁 お得情報</a>
    <a class="btn" href="./">🪪 名刺にもどる</a>
   </div>
  </section>

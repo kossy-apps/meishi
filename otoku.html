@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>コッシーからのお得情報</title>
+<meta name="description" content="暮らしとスマホにちょっと役立つ、コッシーからのお得情報です。">
+<meta name="theme-color" content="#e0c7c4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e0c7c4;--ink:#2b2724;--sub:#6b6157;--char:#3a3633;--paper:#fbf8f2;--leaf:#7fae5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 "Yomogi","Kiwi Maru",sans-serif;-webkit-text-stroke:.9px currentColor;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:0 auto}
+.paper{position:relative;background:var(--paper);border-radius:14px;box-shadow:0 10px 26px rgba(40,30,20,.2);padding:28px 24px 24px;margin-bottom:18px}
+.paper::before{content:"";position:absolute;inset:8px;background:url(frame.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+h1{font-weight:400;font-size:32px;line-height:1.35;margin:0 0 6px;text-align:center;-webkit-text-stroke:1.5px currentColor}
+h2{font-weight:400;font-size:24px;line-height:1.4;margin:0 0 10px;-webkit-text-stroke:1.3px currentColor}
+.date{text-align:center;font-size:14px;color:var(--sub);-webkit-text-stroke:0;margin:0}
+.sprout{display:inline-block;width:.8em;height:.8em;vertical-align:-.05em}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;border:2px solid var(--char);background:var(--char);color:#fff;text-decoration:none;font-size:20px;margin-top:10px}
+a.btn.sub{background:#fff;color:var(--ink)}
+ol{margin:0;padding-left:1.3em}
+li{margin-bottom:10px}
+li b{font-weight:400;-webkit-text-stroke:1.2px currentColor}
+.note{font-size:13px;color:var(--sub);-webkit-text-stroke:0;line-height:1.6;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+ <div class="paper" style="text-align:center">
+  <h1>コッシーからの<br>お得情報<svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38c0-8 0-14 1-20" fill="none" stroke="#3a3633" stroke-width="3.4" stroke-linecap="round"/><path d="M20 20C17 9 9 6 3 8c1 8 8 13 17 12z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 18c3-9 10-12 16-10-1 7-8 12-16 10z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/></svg></h1>
+  <p class="date">2026年12月号</p>
+ </div>
+
+ <div class="paper">
+  <h2>📱 スマホ代、<br>払いすぎていない？</h2>
+  <p>6つの質問に答えるだけ。1分で見直しのヒントがわかります。</p>
+  <a class="btn" href="check.html">かんたんチェックをする</a>
+ </div>
+
+ <div class="paper">
+  <h2>💡 今月のスマホ小ワザ</h2>
+  <ol>
+   <li><b>写真をけしたのに容量が空かない？</b><br>写真アプリの「最近削除した項目」に残っています。ここを空にすると、すっきり。</li>
+   <li><b>電池をもたせたいときは</b><br>「低電力モード」をオンに。外出先で電池が少ないときの強い味方です。</li>
+   <li><b>通知が多くてつかれる…</b><br>使っていないアプリの通知はオフに。気持ちも電池もラクになります。</li>
+  </ol>
+  <p class="note">※機種やOSのバージョンによって、名前や場所が少しちがうことがあります。</p>
+ </div>
+
+ <div class="paper">
+  <a class="btn sub" href="about.html" style="margin-top:0">📖 コッシーのこと</a>
+  <a class="btn sub" href="./">🪪 名刺にもどる</a>
+ </div>
+</main>
+</body>
+</html>

@@ -43,8 +43,10 @@ html[data-t=plat] a.btn,html[data-t=plat] .res{color:#2b2f36}
 html[data-t=plat] a.btn.sub{background:#4a4540;color:#efe9de;border-color:#d4d8df}
 html[data-t=plat] .big-num,html[data-t=plat] .back a,html[data-t=plat] .calc input{background:#4a4540;color:#efe9de}
 html[data-t=plat] h1,html[data-t=plat] h2{text-shadow:0 0 6px rgba(255,255,255,.35)}
+
+html[data-t=kraft] body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:340px;background:url(../botanical.svg) center bottom/max(100%,400px) auto no-repeat;pointer-events:none;z-index:-1;opacity:.8}
 </style>
-<script>try{const T={sakura:'#e0c7c4',kraft:'#e0c7c4',blue:'#b9c8d6',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}</script>
+<script>try{const T={sakura:'#e0c7c4',kraft:'#e6ddd0',blue:'#b9c8d6',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}</script>
 </head>
 <body>
 <main>

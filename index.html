@@ -64,6 +64,8 @@ button,a.btn,.can li{font-weight:400;-webkit-text-stroke:1px currentColor}
 
 .dbtn{position:fixed!important;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0!important;width:44px;height:44px;min-height:0!important;padding:0!important;border-radius:50%!important;border:1.5px solid rgba(58,54,51,.35)!important;background:rgba(255,255,255,.55)!important;font-size:20px!important;opacity:.7;z-index:8}
 #dress{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));margin:0 auto!important;max-width:480px;background:rgba(255,255,255,.92)!important;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:8}
+
+html[data-t=kraft] body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:340px;background:url(botanical.svg) center bottom/max(100%,400px) auto no-repeat;pointer-events:none;z-index:-1;opacity:.8}
 </style>
 </head>
 <body>
@@ -121,7 +123,7 @@ function qr(l){line=l;$('#qP').setAttribute('aria-pressed',!l);$('#qL').setAttri
 $('#qImg').onerror=()=>{if(line)$('#qT').textContent='LINEのQRは準備中です'};
 $('#bigBtn').onclick=()=>{qr(back);$('#sheet').classList.add('on')};
 $('#qP').onclick=()=>qr(false);$('#qL').onclick=()=>qr(true);$('#qBox').onclick=()=>qr(!line);
-const THEMES={sakura:['washi','#e0c7c4'],kraft:['kraft','#e0c7c4'],blue:['washi','#b9c8d6'],luxe:['luxe','#cfc6ba'],plat:['plat','#4a4540']};
+const THEMES={sakura:['washi','#e0c7c4'],kraft:['kraft','#e6ddd0'],blue:['washi','#b9c8d6'],luxe:['luxe','#cfc6ba'],plat:['plat','#4a4540']};
 function theme(t){if(!THEMES[t])t='sakura';document.documentElement.dataset.t=t;const [n,c]=THEMES[t];$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.documentElement.style.setProperty('--bg',c);document.querySelector('meta[name=theme-color]').content=c;document.querySelectorAll('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('theme',t)}catch(e){}}
 document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>theme(b.dataset.t));
 let st='';try{st=localStorage.getItem('theme')||''}catch(e){}theme(st);

@@ -134,8 +134,8 @@ body{height:100vh;height:100dvh}
 #hanabira{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 #hanabira i{position:absolute;top:-16px;width:10px;height:10px;border-radius:60% 0 60% 0;opacity:.85;animation:hFall 3.6s linear forwards}
 @keyframes hFall{to{transform:translateY(105vh) translateX(var(--sway)) rotate(400deg)}}
-#arigato{position:fixed;left:50%;top:calc(52px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--paper);border:2px solid var(--char);border-radius:999px;padding:6px 16px;font-size:15px;width:max-content;max-width:92vw;text-align:center;line-height:1.5;z-index:9;box-shadow:0 6px 16px rgba(40,30,20,.2);animation:aIn .4s ease-out both,aOut .6s ease-in var(--out,3.4s) forwards}
-@keyframes aIn{from{opacity:0;transform:translate(-50%,-8px)}}
+#arigato{position:fixed;left:50%;top:37%;transform:translate(-50%,-50%);background:var(--paper);border:2px solid var(--char);border-radius:999px;padding:6px 16px;font-size:15px;width:max-content;max-width:92vw;text-align:center;line-height:1.5;z-index:9;box-shadow:0 6px 16px rgba(40,30,20,.2);animation:aIn .4s ease-out both,aOut .6s ease-in var(--out,3.4s) forwards}
+@keyframes aIn{from{opacity:0;transform:translate(-50%,-42%)}}
 @keyframes aOut{to{opacity:0;visibility:hidden}}
 .tsuki{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 70px 0 0;font-size:13px;color:var(--sub)}
 .tsuki span{white-space:nowrap}
@@ -457,10 +457,10 @@ function draw(month, st) {
   if (st === 5 || st === 6) s += [[57, 30, .9, 0], [62, 42, .7, .6], [22, 34, .65, 1.1]].map(([x, y, sc, dl]) => `<path class="ai" style="animation-delay:${dl}s" transform="translate(${x} ${y}) scale(${sc})" d="M0 4 C-6 0 -5 -5 0 -2.5 C5 -5 6 0 0 4Z" fill="#f2a7b8" stroke="${L}" stroke-width="1.1"/>`).join('');
   if (m.start === 'nae' && st <= 1) {
     /* 苗木：1ページ目は植えたばかり（根っこの土のかたまり）、2ページ目は根が土の中に広がって新しい葉が出る */
-    s += E2(40, 80, 6, 4, '#8a6a4f', 0, 1.4) + (st === 1 ? roots(5, 82) : '') + `<g class="pl">${m.grow(st)}</g>`;
+    s += E2(40, 80, 6, 4, '#8a6a4f', 0, 1.4) + '' + `<g class="pl">${m.grow(st)}</g>`;
   } else if (under) {
     s += seed(m.start);
-    if (st === 1) s += roots(m.start === 'bulb' ? 5 : 4) + W(m.start === 'bulb' ? 'M40 74.5 L40 71.5' : 'M40 78 Q41 75 39.5 73.2', 'none', 1.5, `stroke="${LG}"`).replace(`stroke="${L}" `, '');
+    if (st === 1) s += W(m.start === 'bulb' ? 'M40 74.5 L40 71.5' : 'M40 78 Q41 75 39.5 73.2', 'none', 1.5, `stroke="${LG}"`).replace(`stroke="${L}" `, '');
   } else s += `<g class="pl">${m.grow(st)}</g>`;
   return `<svg viewBox="0 0 80 92" class="fl-svg">${s}</svg>`;
 }

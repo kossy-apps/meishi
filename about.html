@@ -134,7 +134,7 @@ body{height:100vh;height:100dvh}
 #hanabira{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 #hanabira i{position:absolute;top:-16px;width:10px;height:10px;border-radius:60% 0 60% 0;opacity:.85;animation:hFall 3.6s linear forwards}
 @keyframes hFall{to{transform:translateY(105vh) translateX(var(--sway)) rotate(400deg)}}
-#arigato{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);background:#fbe4ea;border:2.5px solid var(--char);border-radius:22px;padding:16px 24px;font-size:21px;width:max-content;max-width:92vw;text-align:center;line-height:1.6;z-index:9;box-shadow:0 10px 26px rgba(40,30,20,.3),0 0 0 6px rgba(251,228,234,.55);-webkit-text-stroke:1.1px currentColor;animation:aIn .5s cubic-bezier(.2,1.4,.4,1) both,aOut .6s ease-in var(--out,3.4s) forwards}
+#arigato{position:fixed;left:50%;top:32%;transform:translate(-50%,-50%);background:#fbe4ea;border:2.5px solid var(--char);border-radius:22px;padding:16px 24px;font-size:21px;width:max-content;max-width:92vw;text-align:center;line-height:1.6;z-index:9;box-shadow:0 10px 26px rgba(40,30,20,.3),0 0 0 6px rgba(251,228,234,.55);-webkit-text-stroke:1.1px currentColor;animation:aIn .5s cubic-bezier(.2,1.4,.4,1) both,aOut .6s ease-in var(--out,3.4s) forwards}
 @keyframes aIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
 @keyframes aOut{to{opacity:0;visibility:hidden}}
 .tsuki{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 70px 0 0;font-size:13px;color:var(--sub)}
@@ -393,9 +393,9 @@ function herb(st, o) { // まっすぐ育つ草花（花ごとに葉・高さ・
   return s;
 }
 function rosette(st, o) { // 根もとに葉が集まる（ガーベラ・ビオラ）
-  if (st === 2) return futaba(66, .8);
+  if (st === 2) return futaba(67, .65);
   let s = '';
-  const n = [0, 0, 0, 2, 4, 6, 6, 6][st], grow = [0, 0, 0, .55, .85, 1, 1, 1][st];
+  const n = [0, 0, 0, 3, 4, 6, 6, 6][st], grow = [0, 0, 0, .8, 1, 1.1, 1.1, 1.1][st];
   for (let k = 0; k < n; k++) { const a = (k % 2 ? 1 : -1); s += `<g transform="rotate(${(k >> 1) * (a * 18)} 40 72)">` + leaf(40, 72, ((o.leafS || .7) - (k > 3 ? .12 : 0)) * grow, a, o.leaf, o.leafCol) + '</g>'; }
   const H = o.h || 30, h = [0, 0, 0, 0, 0, H * .7, H * .9, H][st];
   (o.heads || [[0, 0]]).concat(st === 7 ? (o.more || []) : []).forEach(([dx, dy], k) => {
@@ -503,7 +503,7 @@ function kaika(){
  const say=(html,ms)=>{document.getElementById('arigato')?.remove();const a=document.createElement('div');a.id='arigato';a.innerHTML=html;a.style.setProperty('--out',(ms/1000-.6)+'s');document.body.append(a);return setTimeout(()=>a.remove(),ms)};
  clearTimeout(window.__say1);clearTimeout(window.__say2);clearTimeout(window.__say3);
  window.__say1=say('🌸 最後まで読んでいただき、<br>ありがとうございます。',3400);
- window.__say2=setTimeout(()=>{window.__say3=say('💬 LINE友だち追加で、<br>今度はお話に花を咲かせましょ♪',5600)},3500);
+ window.__say2=setTimeout(()=>{window.__say3=say('🌸 このご縁に、<br>花を咲かせましょう♪<br><small style="font-size:.78em">花咲かコッシーより</small>',5600)},3500);
 }
 function tsukiKae(step){hanaTsuki=(hanaTsuki+11+step)%12+1;komaDraw();show(0)}
 document.getElementById('tPrev').onclick=()=>tsukiKae(-1);document.getElementById('tNext').onclick=()=>tsukiKae(1);

@@ -33,7 +33,18 @@ li b{font-weight:400;-webkit-text-stroke:1.2px currentColor}
 .calc input{flex:1;min-width:0;font:inherit;font-size:20px;min-height:48px;border:2px solid var(--char);border-radius:12px;padding:4px 12px;background:#fff;color:var(--ink);-webkit-text-stroke:0}
 .res{margin-top:14px;text-align:center;background:var(--char);color:#fff;border-radius:14px;padding:12px;font-size:18px;line-height:1.6}
 .res b{font-size:30px;font-weight:400}
+
+/* 名刺のテーマを引きつぐ */
+html[data-t=luxe] .paper{box-shadow:0 1px 0 #f4efe6,0 2px 0 #d9d1c3,0 3px 0 #cfc6b6,0 10px 14px rgba(40,30,20,.28),0 22px 34px rgba(40,30,20,.2)}
+html[data-t=plat]{--paper:#3d3935;--ink:#efe9de;--sub:#cfc6b6;--char:#d4d8df}
+html[data-t=plat] .paper{box-shadow:0 10px 26px rgba(0,0,0,.4)}
+html[data-t=plat] .paper::before{filter:invert(1) brightness(.85)}
+html[data-t=plat] a.btn,html[data-t=plat] .res{color:#2b2f36}
+html[data-t=plat] a.btn.sub{background:#4a4540;color:#efe9de;border-color:#d4d8df}
+html[data-t=plat] .big-num,html[data-t=plat] .back a,html[data-t=plat] .calc input{background:#4a4540;color:#efe9de}
+html[data-t=plat] h1,html[data-t=plat] h2{text-shadow:0 0 6px rgba(255,255,255,.35)}
 </style>
+<script>try{const T={sakura:'#e0c7c4',kraft:'#e0c7c4',blue:'#b9c8d6',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}</script>
 </head>
 <body>
 <main>

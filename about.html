@@ -128,6 +128,9 @@ body{height:100vh;height:100dvh}
 .koma .ai{animation:aiUp 2.4s ease-in-out infinite;transform-box:fill-box}
 @keyframes aiUp{0%,100%{translate:0 0;opacity:.95}50%{translate:0 -4px;opacity:.6}}
 @media (prefers-reduced-motion:reduce){.koma .ai{animation:none}}
+.koma .hizashi{animation:hz 1.8s ease-in-out infinite}
+@keyframes hz{0%,100%{opacity:.35}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.koma .hizashi{animation:none}}
 #hanabira{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 #hanabira i{position:absolute;top:-16px;width:10px;height:10px;border-radius:60% 0 60% 0;opacity:.85;animation:hFall 3.6s linear forwards}
 @keyframes hFall{to{transform:translateY(105vh) translateX(var(--sway)) rotate(400deg)}}
@@ -227,7 +230,7 @@ body{height:100vh;height:100dvh}
   <p class="fp"><i class="w">子育てしながらも、</i><i class="w">がまんはしない。</i><i class="w">楽しく「お得」を</i><i class="w">探して</i><i class="w">暮らすうちに、</i><i class="w">お金の相談を</i><i class="w">受けることが</i><i class="w">増えました。</i></p>
   <p class="big" style="text-align:center;font-size:19px;line-height:1.4;margin:2px 0 6px;border-top:2px dashed rgba(58,54,51,.35);border-bottom:2px dashed rgba(58,54,51,.35);padding:5px 0"><i class="w">まちがったことは、</i><i class="w">伝えたくない。</i></p>
   <p class="fp"><i class="w">だから、</i><i class="w">FPの資格を取って、</i><i class="w">しっかり学びました。</i><i class="w">コツコツ</i><i class="w">工夫を重ねて、</i><i class="w">中古のわが家も</i><i class="w">手に入れました。</i></p>
-  <p class="big" style="text-align:center;font-size:18px;line-height:1.5;margin:16px 0 0"><i class="w">「無理かも」を</i><i class="w">「なんとかなるかも」に。</i><br>いっしょに考えます🌱</p>
+  <p class="big" style="text-align:center;font-size:18px;line-height:1.5;margin:16px 0 0"><i class="w">「無理かも」を</i><i class="w">「なんとかなるかも」に。</i><br>いっしょに考えます</p>
   </div>
  </section>
 
@@ -239,7 +242,7 @@ body{height:100vh;height:100dvh}
   <p style="text-align:center;font-size:15px;margin-bottom:12px">LINEで気軽にどうぞ</p>
   <div class="btns">
    <a class="btn main" href="https://line.me/ti/p/FgGsztdG7S" rel="noopener">💬 LINEで友だちになる</a>
-   <a class="btn" href="otoku.html">🌱 暮らしに役立つこと</a>
+   <a class="btn" href="otoku.html">📮 暮らしに役立つこと</a>
    <a class="btn" href="./">🪪 名刺にもどる</a>
   </div>
   <div class="tsuki" id="tsuki"><button type="button" id="tPrev" aria-label="前の月の花">◀</button><span id="tName"></span><button type="button" id="tNext" aria-label="次の月の花">▶</button></div>
@@ -447,7 +450,10 @@ function draw(month, st) {
   /* 育つのに大切なもの：水（1ページ）→ 栄養（2ページ）→ 日光（3〜5ページ）→ 愛情（6〜7ページ） */
   if (st === 1) s += [[30, 84, '#e9c46a'], [49, 83, '#c9a0dc'], [34, 87, '#9bc58a'], [46, 87.5, '#e9c46a'], [26, 80, '#9bc58a'], [54, 79.5, '#c9a0dc'], [43, 85, '#f2a7b8']]
     .map(([x, y, c]) => `<circle class="eiyo" cx="${x}" cy="${y}" r="1.5" fill="${c}" stroke="${L}" stroke-width=".6"/>`).join('');
-  if (st >= 2 && st <= 4) s += `<g class="sun" transform="translate(67 24) scale(.85)">` + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="0" y1="-8.5" x2="0" y2="-11.5" stroke="#e0a83a" stroke-width="1.5" stroke-linecap="round" transform="rotate(${a})"/>`).join('') + `<circle r="6" fill="#f6d36b" stroke="${L}" stroke-width="1.3"/></g>`;
+  if (st >= 2 && st <= 4) s += [[-16, 14, 30], [-10, 18, 34], [-20, 8, 26]].map(([dx, dy, len], k) => {
+      const x1 = 67 + dx * .45, y1 = 24 + dy * .45, n = Math.hypot(dx, dy), x2 = x1 + dx / n * len, y2 = y1 + dy / n * len;
+      return `<line class="hizashi" style="animation-delay:${k * .5}s" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f2c94c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3.5" opacity=".85"/>`; }).join('')
+    + `<g class="sun" transform="translate(67 24) scale(.85)">` + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="0" y1="-8.5" x2="0" y2="-11.5" stroke="#e0a83a" stroke-width="1.5" stroke-linecap="round" transform="rotate(${a})"/>`).join('') + `<circle r="6" fill="#f6d36b" stroke="${L}" stroke-width="1.3"/></g>`;
   if (st === 5 || st === 6) s += [[57, 30, .9, 0], [62, 42, .7, .6], [22, 34, .65, 1.1]].map(([x, y, sc, dl]) => `<path class="ai" style="animation-delay:${dl}s" transform="translate(${x} ${y}) scale(${sc})" d="M0 4 C-6 0 -5 -5 0 -2.5 C5 -5 6 0 0 4Z" fill="#f2a7b8" stroke="${L}" stroke-width="1.1"/>`).join('');
   if (m.start === 'nae' && st <= 1) {
     /* 苗木：1ページ目は植えたばかり（根っこの土のかたまり）、2ページ目は根が土の中に広がって新しい葉が出る */

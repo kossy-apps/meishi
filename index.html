@@ -21,7 +21,7 @@ main{width:100%;max-width:520px}
 button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
 .paper{position:relative;width:100%;aspect-ratio:717/434;border-radius:6px;box-shadow:0 8px 22px rgba(40,30,20,.22);overflow:hidden;cursor:pointer;background:#deb896}
 .paper[hidden]{display:none}
-.paper.turn{animation:turn .35s ease}
+.paper{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 1px 0 0 rgba(255,255,255,.5),inset 0 -3px 3px rgba(90,70,50,.18),0 1px 0 #f4efe6,0 2px 0 #d9d1c3,0 3px 0 #cfc6b6,0 4px 0 #c3b9a8,0 10px 14px rgba(40,30,20,.3),0 24px 38px rgba(40,30,20,.22)}.paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(135deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.08) 35%,rgba(0,0,0,0) 55%,rgba(40,25,10,.14) 100%)}.paper.turn{animation:turn .35s ease}
 @keyframes turn{from{transform:perspective(900px) rotateY(90deg)}to{transform:perspective(900px) rotateY(0)}}
 .base{position:absolute;inset:0;width:100%;height:100%}
 .pq{position:absolute;width:21.5%;aspect-ratio:1;background:#fff;display:grid;place-items:center;font-size:11px;text-align:center;color:#555}
@@ -37,10 +37,23 @@ button:focus-visible{outline:3px solid #7fae5a;outline-offset:2px}
 .qbig{width:min(78vw,340px);aspect-ratio:1;margin:0 auto;cursor:pointer;display:grid;place-items:center}
 .qbig img{width:100%;height:100%;object-fit:contain}
 .close{min-height:48px;padding:8px 24px;border-radius:999px;border:2px solid var(--char);background:#fff;font:700 17px "Zen Maru Gothic",sans-serif;cursor:pointer;margin-top:12px}
-.papers{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin-top:14px}.bgs i{border-radius:10px;width:34px;height:34px}.bgs button{min-width:56px;font-size:12px}#dress{background:rgba(255,255,255,.45);border-radius:18px;padding:4px 6px 10px;margin-top:10px}.dbtn{color:var(--ink);display:block;margin:12px auto 0;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--char);background:rgba(255,255,255,.6);font:700 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.papers{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin-top:14px}#dress{background:rgba(255,255,255,.45);border-radius:18px;padding:4px 6px 10px;margin-top:10px}.dbtn{color:var(--ink);display:block;margin:12px auto 0;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--char);background:rgba(255,255,255,.6);font:700 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
 .papers button{border:0;background:none;color:var(--sub);display:grid;justify-items:center;gap:4px;font:700 14px "Zen Maru Gothic",sans-serif;color:var(--sub);cursor:pointer;min-width:64px;min-height:64px}
-.papers i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.themes{gap:4px;flex-wrap:nowrap}.themes button{min-width:0;flex:1;font-size:12px}.papers i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .papers button[aria-pressed=true]{color:var(--ink)}.papers button[aria-pressed=true] i{border-color:var(--char)}
+html[data-t=plat]{--ink:#efe9de;--sub:#cfc6b6;--char:#d4d8df}html[data-t=plat] .seg{background:#2f2b28}html[data-t=plat] .seg button{color:#cfc6b6}html[data-t=plat] .seg button[aria-pressed=true],html[data-t=plat] .big,html[data-t=plat] a.btn{color:#2b2f36}html[data-t=plat] .plab{color:#efe9de}html[data-t=plat] #dress{background:rgba(40,36,33,.92)!important}html[data-t=plat] .papers button{color:#cfc6b6}html[data-t=plat] .papers button[aria-pressed=true]{color:#fff}html[data-t=plat] .hint{color:#cfc6b6}
+html[data-t=luxe] .paper::before,html[data-t=plat] .paper::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:260% 100%;background-position:130% 0;mix-blend-mode:soft-light;animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,35%{background-position:130% 0}80%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){html[data-t=luxe] .paper::before,html[data-t=plat] .paper::before{animation:none;background:none}}
+html[data-t=luxe] #front::after,html[data-t=luxe] #back::after,html[data-t=plat] #front::after,html[data-t=plat] #back::after{opacity:.1;animation:tw 3.4s ease-in-out infinite}
+html[data-t=luxe] #front::after{background:url(front_luxe_shine.png) 0 0/100% 100% no-repeat}html[data-t=luxe] #back::after{background:url(back_luxe_shine.png) 0 0/100% 100% no-repeat}
+html[data-t=plat] #front::after{background:url(front_plat_shine.png) 0 0/100% 100% no-repeat}html[data-t=plat] #back::after{background:url(back_plat_shine.png) 0 0/100% 100% no-repeat}
+html[data-t=luxe] #back::after,html[data-t=plat] #back::after{animation-delay:-1.7s}
+@keyframes tw{0%,100%{opacity:.08}50%{opacity:.8}}@keyframes twl{0%,100%{opacity:0}50%{opacity:.4}}html[data-t=luxe] #front::after,html[data-t=luxe] #back::after{animation-name:twl}
+html[data-t=luxe] .plab{color:#3b4048;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 5px rgba(255,255,255,.7)}
+html[data-t=plat] .plab,html[data-t=plat] h1{color:#e6e9ef;text-shadow:0 0 7px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.6)}
+html[data-t=luxe] h1{color:#3b4048;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:reduce){html[data-t=luxe] #front::after,html[data-t=luxe] #back::after,html[data-t=plat] #front::after,html[data-t=plat] #back::after{animation:none;opacity:.3}}
 @media (prefers-reduced-motion:reduce){.paper.turn{animation:none}}
 
 /* 手書き風で統一 */
@@ -74,18 +87,14 @@ button,a.btn,.can li{font-weight:400;-webkit-text-stroke:1px currentColor}
  <p class="hint">名刺をタップしてもうら返せます</p>
  <button class="dbtn" id="dressBtn" aria-expanded="false" aria-label="きせかえ">🎨</button>
  <div id="dress" hidden>
- <div class="papers" role="group" aria-label="名刺の紙をえらぶ">
-  <button data-p="washi" aria-label="白い和紙ふう"><i style="background:#f6f2ea"></i>和紙</button>
-  <button data-p="wood" aria-label="濃いめの木目"><i style="background:#c9945e"></i>木目</button>
-  <button data-p="kraft" aria-label="クラフト紙"><i style="background:#ddb88f"></i>クラフト</button>
+ <div class="papers themes" role="group" aria-label="テーマをえらぶ">
+  <button data-t="sakura"><i style="background:#e0c7c4"></i>さくら</button>
+  <button data-t="kraft"><i style="background:#e3d0b2"></i>クラフト</button>
+  <button data-t="luxe"><i style="background:#ece5d9;border-color:#b9ae9c"></i>プレミアム</button>
+  <button data-t="plat"><i style="background:#3a3633;border-color:#c9ced6"></i>プラチナ</button>
+  <button data-t="blue"><i style="background:#b9c8d6"></i>ブルー</button>
  </div>
- <div class="papers bgs" role="group" aria-label="背景の色をえらぶ">
-  <button data-c="#e0c7c4"><i style="background:#e0c7c4"></i>ピンク</button>
-  <button data-c="#f3e1de"><i style="background:#f3e1de"></i>うすピンク</button>
-  <button data-c="#d6a9ab"><i style="background:#d6a9ab"></i>ローズ</button>
-  <button data-c="#cdb2c0"><i style="background:#cdb2c0"></i>モーヴ</button>
-  <button data-c="#e9dccb"><i style="background:#e9dccb"></i>ベージュ</button>
- </div>
+ <button class="big" id="dressClose" style="min-height:44px;margin-top:6px;padding:6px 28px;font-size:16px">✕ とじる</button>
  </div>
  <button class="big" id="bigBtn" style="width:min(100%,360px)">QRを大きく見せる</button>
  <a class="big" href="about.html" style="background:#fff;color:#2b2724;text-decoration:none;display:flex;align-items:center;justify-content:center;width:min(100%,360px);box-sizing:border-box;padding:10px 16px;font-size:16px">📖 コッシーのこと、もっと見る</a>
@@ -112,13 +121,14 @@ function qr(l){line=l;$('#qP').setAttribute('aria-pressed',!l);$('#qL').setAttri
 $('#qImg').onerror=()=>{if(line)$('#qT').textContent='LINEのQRは準備中です'};
 $('#bigBtn').onclick=()=>{qr(back);$('#sheet').classList.add('on')};
 $('#qP').onclick=()=>qr(false);$('#qL').onclick=()=>qr(true);$('#qBox').onclick=()=>qr(!line);
-function paper(n){if(!['washi','wood','kraft'].includes(n))n='washi';$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.querySelectorAll('.papers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));try{localStorage.setItem('paper',n)}catch(e){}}
-document.querySelectorAll('.papers button').forEach(b=>b.onclick=()=>paper(b.dataset.p));
-let saved='washi';try{saved=localStorage.getItem('paper')||'washi'}catch(e){}paper(saved);
-function bg(c){const ok=['#e0c7c4','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'];if(!ok.includes(c))c=ok[0];document.documentElement.style.setProperty('--bg',c);document.querySelector('meta[name=theme-color]').content=c;document.querySelectorAll('.bgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('bg',c)}catch(e){}}
-document.querySelectorAll('.bgs button').forEach(b=>b.onclick=()=>bg(b.dataset.c));
-let sbg='';try{sbg=localStorage.getItem('bg')||''}catch(e){}bg(sbg);
+const THEMES={sakura:['washi','#e0c7c4'],kraft:['kraft','#e0c7c4'],blue:['washi','#b9c8d6'],luxe:['luxe','#cfc6ba'],plat:['plat','#4a4540']};
+function theme(t){if(!THEMES[t])t='sakura';document.documentElement.dataset.t=t;const [n,c]=THEMES[t];$('#fImg').src='front_'+n+'.jpg';$('#bImg').src='back_'+n+'.jpg';document.documentElement.style.setProperty('--bg',c);document.querySelector('meta[name=theme-color]').content=c;document.querySelectorAll('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('theme',t)}catch(e){}}
+document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>theme(b.dataset.t));
+let st='';try{st=localStorage.getItem('theme')||''}catch(e){}theme(st);
 $('#dressBtn').onclick=()=>{const d=$('#dress');d.hidden=!d.hidden;$('#dressBtn').setAttribute('aria-expanded',!d.hidden)};
+function dressOff(){$('#dress').hidden=true;$('#dressBtn').setAttribute('aria-expanded','false')}
+$('#dressClose').onclick=dressOff;
+document.addEventListener('click',e=>{if(!$('#dress').hidden&&!e.target.closest('#dress,#dressBtn'))dressOff()});
 $('#closeBtn').onclick=()=>$('#sheet').classList.remove('on');
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
 </script>

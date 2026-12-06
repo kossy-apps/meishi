@@ -142,9 +142,29 @@ body{height:100vh;height:100dvh}
 .tsuki button{width:34px;height:34px;min-height:0;border-radius:50%;border:1.5px solid var(--char);background:#fff;font:14px sans-serif;color:var(--ink);padding:0;cursor:pointer;-webkit-text-stroke:0}
 @media (max-height:700px){.koma{width:62px;height:72px;right:21px;bottom:12px}}
 @media (prefers-reduced-motion:reduce){.koma.bloom .fh,.koma.bloom svg,.koma.bloom .sp{animation:none}.koma .sp{display:none}#hanabira{display:none}#arigato{animation:aOut .01s var(--out,3.4s) forwards}}
+
+/* プレミアム／プラチナ（名刺のテーマを引きつぐ） */
+html[data-t=luxe] .koma svg,html[data-t=plat] .koma svg{filter:url(#wc) saturate(.82) brightness(1.07) contrast(.93)}
+html[data-t=plat] .koma svg{filter:url(#wc) saturate(.85) brightness(1.12) contrast(.95) drop-shadow(0 0 2px rgba(255,255,255,.22))}
+html[data-t=luxe] .koma svg [stroke],html[data-t=plat] .koma svg [stroke]{stroke:#7a5a5a;stroke-opacity:.38}
+html[data-t=luxe] .koma .sp.star,html[data-t=plat] .koma .sp.star{background:#f7f9fd}
+html[data-t=luxe] .koma .sp.dot,html[data-t=plat] .koma .sp.dot{background:#eef1f6;box-shadow:0 0 6px #cfd6e2}
+html[data-t=luxe] #arigato,html[data-t=plat] #arigato{background:linear-gradient(135deg,#f4f5f8,#cfd3da 55%,#f1f2f5);border-color:#8a909b;color:#2b2f36;box-shadow:0 10px 26px rgba(40,30,20,.35),0 0 0 6px rgba(220,224,232,.5)}
+html[data-t=plat]{--paper:#3d3935;--ink:#efe9de;--sub:#cfc6b6;--char:#d4d8df}
+html[data-t=plat] .page{box-shadow:0 10px 26px rgba(0,0,0,.4)}
+html[data-t=plat] .page::before{filter:invert(1) brightness(.85)}
+html[data-t=plat] a.btn.main{color:#2b2f36}
+html[data-t=plat] a.btn:not(.main),html[data-t=plat] button.nav{color:#2b2f36}
+html[data-t=plat] .can li{background:#4a4540;color:#efe9de}
+html[data-t=plat] .pola figcaption{color:#6b6157}
+html[data-t=plat] .dots i{background:rgba(220,224,232,.35)}
+html[data-t=plat] .dots i.on{background:#d4d8df}
+html[data-t=plat] .foot,html[data-t=plat] .foot a{color:#cfc6b6}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feGaussianBlur in="d" stdDeviation=".2" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.35" result="tx"/><feComposite in="tx" in2="b" operator="in" result="txin"/><feComponentTransfer in="txin" result="txa"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="txa"/></feMerge></filter></svg>
+
 <div class="book" id="book" aria-live="polite">
 
  <section class="page on" aria-label="1ページ目">
@@ -513,7 +533,7 @@ let x0=null;const bk=document.getElementById('book');
 bk.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 bk.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
-try{const c=localStorage.getItem('bg');if(['#e0c7c4','#f3e1de','#d6a9ab','#cdb2c0','#e9dccb'].includes(c))document.documentElement.style.setProperty('--bg',c)}catch(e){}
+try{const T={sakura:'#e0c7c4',kraft:'#e0c7c4',blue:'#b9c8d6',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}
 function fit(){pages.forEach(p=>{const c=p.querySelector('.in');let z=1;c.style.zoom=1;
  while(p.scrollHeight>p.clientHeight+1&&z>.7){z-=.02;c.style.zoom=z}})}
 addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}

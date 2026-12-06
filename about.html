@@ -134,8 +134,8 @@ body{height:100vh;height:100dvh}
 #hanabira{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 #hanabira i{position:absolute;top:-16px;width:10px;height:10px;border-radius:60% 0 60% 0;opacity:.85;animation:hFall 3.6s linear forwards}
 @keyframes hFall{to{transform:translateY(105vh) translateX(var(--sway)) rotate(400deg)}}
-#arigato{position:fixed;left:50%;top:37%;transform:translate(-50%,-50%);background:var(--paper);border:2px solid var(--char);border-radius:999px;padding:6px 16px;font-size:15px;width:max-content;max-width:92vw;text-align:center;line-height:1.5;z-index:9;box-shadow:0 6px 16px rgba(40,30,20,.2);animation:aIn .4s ease-out both,aOut .6s ease-in var(--out,3.4s) forwards}
-@keyframes aIn{from{opacity:0;transform:translate(-50%,-42%)}}
+#arigato{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);background:#fbe4ea;border:2.5px solid var(--char);border-radius:22px;padding:16px 24px;font-size:21px;width:max-content;max-width:92vw;text-align:center;line-height:1.6;z-index:9;box-shadow:0 10px 26px rgba(40,30,20,.3),0 0 0 6px rgba(251,228,234,.55);-webkit-text-stroke:1.1px currentColor;animation:aIn .5s cubic-bezier(.2,1.4,.4,1) both,aOut .6s ease-in var(--out,3.4s) forwards}
+@keyframes aIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
 @keyframes aOut{to{opacity:0;visibility:hidden}}
 .tsuki{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 70px 0 0;font-size:13px;color:var(--sub)}
 .tsuki span{white-space:nowrap}
@@ -328,12 +328,14 @@ function tree(st, flower, budCol) { // 梅・桜：苗木の木
   let s = '';
   if (st === 0) return wood('M40 72 L40 65', 2.2);
   if (st === 1) return wood('M40 72 L40 61', 2.4) + leaf(40, 63, .45, 1, 'oval') + leaf(40, 66, .4, -1, 'oval');
-  const h = [0, 0, 22, 28, 34, 38, 40, 42][st];
+  const h = [0, 0, 18, 26, 36, 40, 42, 44][st];
   s += wood(`M40 72 C40 ${72 - h * .5} 39 ${72 - h * .8} 40 ${72 - h}`, 3);
   if (st >= 3) s += wood(`M40 ${72 - h * .45} Q30 ${72 - h * .6} 26 ${72 - h * .8}`, 2) + wood(`M40 ${72 - h * .6} Q50 ${72 - h * .7} 54 ${72 - h * .9}`, 2);
   if (st >= 4) s += wood(`M31 ${72 - h * .68} Q31 ${72 - h * .85} 33 ${72 - h * .95}`, 1.5) + wood(`M48 ${72 - h * .74} Q46 ${72 - h * .9} 47 ${72 - h * 1.02}`, 1.5);
   const tips = [[40, 72 - h], [26, 72 - h * .8], [54, 72 - h * .9], [33, 72 - h * .95], [47, 72 - h * 1.02], [30, 72 - h * .66], [50, 72 - h * .73]];
-  if (st <= 4) tips.slice(0, st).forEach(([x, y], k) => s += leaf(x, y, .4, k % 2 ? 1 : -1, 'oval'));
+  if (st === 2) tips.slice(0, 1).forEach(([x, y]) => s += leaf(x, y, .4, 1, 'oval'));
+  if (st === 3) tips.slice(0, 3).forEach(([x, y], k) => s += leaf(x, y, .42, k % 2 ? 1 : -1, 'oval'));
+  if (st === 4) tips.forEach(([x, y], k) => s += leaf(x, y, .48, k % 2 ? 1 : -1, 'oval') + leaf(x, y + 2, .4, k % 2 ? -1 : 1, 'oval'));
   if (st === 5) tips.forEach(([x, y]) => s += C(x, y - 1, 1.3, '#9a7a5a', .8));
   if (st === 6) tips.forEach(([x, y], k) => s += k < 2 ? flower(x, y - 2, .9) : E2(x, y - 1.5, 1.8, 2.4, budCol, 0, 1));
   if (st === 7) {
@@ -393,8 +395,8 @@ function herb(st, o) { // まっすぐ育つ草花（花ごとに葉・高さ・
 function rosette(st, o) { // 根もとに葉が集まる（ガーベラ・ビオラ）
   if (st === 2) return futaba(66, .8);
   let s = '';
-  const n = Math.min(st, 6);
-  for (let k = 0; k < n; k++) { const a = (k % 2 ? 1 : -1); s += leaf(40, 72, (o.leafS || .7) - (k > 3 ? .1 : 0), a, o.leaf, o.leafCol); }
+  const n = [0, 0, 0, 2, 4, 6, 6, 6][st], grow = [0, 0, 0, .55, .85, 1, 1, 1][st];
+  for (let k = 0; k < n; k++) { const a = (k % 2 ? 1 : -1); s += `<g transform="rotate(${(k >> 1) * (a * 18)} 40 72)">` + leaf(40, 72, ((o.leafS || .7) - (k > 3 ? .12 : 0)) * grow, a, o.leaf, o.leafCol) + '</g>'; }
   const H = o.h || 30, h = [0, 0, 0, 0, 0, H * .7, H * .9, H][st];
   (o.heads || [[0, 0]]).concat(st === 7 ? (o.more || []) : []).forEach(([dx, dy], k) => {
     if (st < 5) return;
@@ -407,9 +409,11 @@ function rosette(st, o) { // 根もとに葉が集まる（ガーベラ・ビオ
 function shrub(st) { // ポインセチア：低木。赤いのは「苞（ほう）」
   if (st === 0) return wood('M40 72 L40 65', 2) + leaf(40, 66, .4, 1, 'oval', '#7fa36a');
   if (st === 1) return wood('M40 72 L40 61', 2.2) + leaf(40, 63, .5, 1, 'oval', '#7fa36a') + leaf(40, 65, .5, -1, 'oval', '#7fa36a') + leaf(40, 68, .4, 1, 'oval', '#7fa36a');
-  const h = [0, 0, 16, 22, 28, 32, 34, 36][st];
+  const h = [0, 0, 14, 20, 30, 34, 36, 38][st];
   let s = wood(`M40 72 L40 ${72 - h * .5}`, 2.6) + wood(`M40 ${72 - h * .5} Q34 ${72 - h * .75} 32 ${72 - h * .95}`, 2) + wood(`M40 ${72 - h * .5} Q46 ${72 - h * .75} 48 ${72 - h}`, 2);
-  for (const [x, y, sd] of [[36, 72 - h * .6, -1], [44, 72 - h * .62, 1], [38, 72 - h * .4, -1], [42, 72 - h * .4, 1]].slice(0, st)) s += leaf(x, y, .55, sd, 'oval', '#7fa36a');
+  if (st >= 4) s += wood(`M40 ${72 - h * .3} Q30 ${72 - h * .45} 27 ${72 - h * .6}`, 1.6) + wood(`M40 ${72 - h * .35} Q50 ${72 - h * .5} 53 ${72 - h * .62}`, 1.6);
+  const lv = [[36, 72 - h * .6, -1], [44, 72 - h * .62, 1], [38, 72 - h * .4, -1], [42, 72 - h * .4, 1], [27, 72 - h * .6, -1], [53, 72 - h * .62, 1], [31, 72 - h * .52, 1], [49, 72 - h * .55, -1]];
+  for (const [x, y, sd] of lv.slice(0, [0, 0, 2, 3, 8, 8, 8, 8][st])) s += leaf(x, y, st >= 4 ? .6 : .5, sd, 'oval', '#7fa36a');
   const tops = [[32, 72 - h * .95], [48, 72 - h]];
   if (st === 5) tops.forEach(([x, y]) => s += leaf(x, y, .35, -1, 'oval', '#7fa36a') + leaf(x, y, .35, 1, 'oval', '#7fa36a') + C(x, y - 1, 1.2, '#9bbf86', .8));
   if (st === 6) { s += F.poinsettia(tops[0][0], tops[0][1], .7, 1); [tops[1]].forEach(([x, y]) => s += leaf(x, y, .4, -1, 'oval', '#7fa36a') + leaf(x, y, .4, 1, 'oval', '#7fa36a') + G(x, y - 2, 0, 1, [0, 120, 240].map(a => `<path transform="rotate(${a})" d="M0 0 Q1.6 -2.4 0 -5 Q-1.6 -2.4 0 0Z" fill="#c86a5a" stroke="${L}" stroke-width=".9"/>`).join('') + C(0, 0, 1, '#f2c94c', .5))); }
@@ -429,7 +433,7 @@ const MONTHS = {
   8: { name: '朝顔', imi: '優しい絆・愛情', start: 'seed', col: '#8a8fdc', grow: st => vine(st, F.asagao, '#8a8fdc', 'heart') },
   9: { name: 'コスモス', imi: '調和・思いやり', start: 'seed', col: '#ee9cbc', grow: st => herb(st, { leaf: 'feather', leafS: .7, leaves: 4, h: 46, flower: F.cosmos, bud: '#ee9cbc', heads: [[0, 0], [-9, 9], [8, 6]], more: [[-15, 15], [15, 14], [3, 12], [-4, 20]], thick: 1.5, small: .9 }) },
   10: { name: 'ガーベラ', imi: '希望・前向き・常に前進', start: 'seed', col: '#f08a5d', grow: st => rosette(st, { leaf: 'rosette', leafS: .95, h: 34, flower: F.gerbera, bud: '#f08a5d', heads: [[0, 0], [-10, 8]], more: [[10, 6], [-3, 12]] }) },
-  11: { name: 'ビオラ', imi: '小さな幸せ・誠実', start: 'seed', col: '#8a6fc8', grow: st => rosette(st, { leaf: 'round', leafS: .7, h: 16, flower: F.viola, bud: '#8a6fc8', heads: [[0, 0], [-9, 4], [9, 3]], more: [[-15, 7], [15, 6], [-4, 8], [5, 9]] }) },
+  11: { name: 'ビオラ', imi: '小さな幸せ・誠実', start: 'seed', col: '#8a6fc8', grow: st => rosette(st, { leaf: 'round', leafS: 1.05, h: 18, flower: F.viola, bud: '#8a6fc8', heads: [[0, 0], [-9, 4], [9, 3]], more: [[-15, 7], [15, 6], [-4, 8], [5, 9]] }) },
   12: { name: 'ポインセチア', imi: '祝福・温かい心', start: 'nae', col: '#c8423f', grow: shrub },
 };
 function draw(month, st) {
@@ -498,8 +502,8 @@ function kaika(){
  /* 開花のことば：お礼 → LINEのおさそい（2つめは少し長めに出す） */
  const say=(html,ms)=>{document.getElementById('arigato')?.remove();const a=document.createElement('div');a.id='arigato';a.innerHTML=html;a.style.setProperty('--out',(ms/1000-.6)+'s');document.body.append(a);return setTimeout(()=>a.remove(),ms)};
  clearTimeout(window.__say1);clearTimeout(window.__say2);clearTimeout(window.__say3);
- window.__say1=say('最後まで読んでいただき、<br>ありがとうございます。',3400);
- window.__say2=setTimeout(()=>{window.__say3=say('LINE友だち追加で、<br>今度はお話に花を咲かせましょ♪',5600)},3500);
+ window.__say1=say('🌸 最後まで読んでいただき、<br>ありがとうございます。',3400);
+ window.__say2=setTimeout(()=>{window.__say3=say('💬 LINE友だち追加で、<br>今度はお話に花を咲かせましょ♪',5600)},3500);
 }
 function tsukiKae(step){hanaTsuki=(hanaTsuki+11+step)%12+1;komaDraw();show(0)}
 document.getElementById('tPrev').onclick=()=>tsukiKae(-1);document.getElementById('tNext').onclick=()=>tsukiKae(1);

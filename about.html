@@ -122,17 +122,23 @@ body{height:100vh;height:100dvh}
 @keyframes fhOpen{0%{transform:scale(.25) rotate(-25deg);opacity:.5}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
 .koma.bloom .sp{animation:spark 1.8s ease-out 1.1s both}
 @keyframes spark{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.1) translate(var(--dx),var(--dy))}100%{opacity:0;transform:scale(.8) translate(calc(var(--dx)*1.6),calc(var(--dy)*1.6))}}
+.koma .drop{animation:drip 1.2s ease-in infinite}
+@keyframes drip{0%{transform:translateY(-5px);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.koma .drop{animation:none}}
+.koma .ai{animation:aiUp 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes aiUp{0%,100%{translate:0 0;opacity:.95}50%{translate:0 -4px;opacity:.6}}
+@media (prefers-reduced-motion:reduce){.koma .ai{animation:none}}
 #hanabira{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 #hanabira i{position:absolute;top:-16px;width:10px;height:10px;border-radius:60% 0 60% 0;opacity:.85;animation:hFall 3.6s linear forwards}
 @keyframes hFall{to{transform:translateY(105vh) translateX(var(--sway)) rotate(400deg)}}
-#arigato{position:fixed;left:50%;top:calc(52px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--paper);border:2px solid var(--char);border-radius:999px;padding:6px 16px;font-size:15px;width:max-content;max-width:92vw;text-align:center;line-height:1.5;z-index:9;box-shadow:0 6px 16px rgba(40,30,20,.2);animation:aIn .4s ease-out both,aOut .6s ease-in 3.4s forwards}
+#arigato{position:fixed;left:50%;top:calc(52px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--paper);border:2px solid var(--char);border-radius:999px;padding:6px 16px;font-size:15px;width:max-content;max-width:92vw;text-align:center;line-height:1.5;z-index:9;box-shadow:0 6px 16px rgba(40,30,20,.2);animation:aIn .4s ease-out both,aOut .6s ease-in var(--out,3.4s) forwards}
 @keyframes aIn{from{opacity:0;transform:translate(-50%,-8px)}}
 @keyframes aOut{to{opacity:0;visibility:hidden}}
 .tsuki{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 70px 0 0;font-size:13px;color:var(--sub)}
 .tsuki span{white-space:nowrap}
 .tsuki button{width:34px;height:34px;min-height:0;border-radius:50%;border:1.5px solid var(--char);background:#fff;font:14px sans-serif;color:var(--ink);padding:0;cursor:pointer;-webkit-text-stroke:0}
 @media (max-height:700px){.koma{width:62px;height:72px;right:21px;bottom:12px}}
-@media (prefers-reduced-motion:reduce){.koma.bloom .fh,.koma.bloom svg,.koma.bloom .sp{animation:none}.koma .sp{display:none}#hanabira{display:none}#arigato{animation:aOut .01s 3.4s forwards}}
+@media (prefers-reduced-motion:reduce){.koma.bloom .fh,.koma.bloom svg,.koma.bloom .sp{animation:none}.koma .sp{display:none}#hanabira{display:none}#arigato{animation:aOut .01s var(--out,3.4s) forwards}}
 </style>
 </head>
 <body>
@@ -262,7 +268,7 @@ const BASE = 72; // 土の高さ
 function pot(cut) {
   let s = W('M3 77 Q40 66 77 77 L77 90 L3 90 Z', '#b48e6a', 1.7);
   s += `<path d="M8 82 q6 -1.5 10 0 M58 84 q6 -1.5 10 0 M26 86 q5 -1 9 0" fill="none" stroke="#9a7656" stroke-width="1.1" stroke-linecap="round"/>`;
-  if (cut) s += `<path d="M30 76 Q40 72 50 76 L50 88 L30 88 Z" fill="#9a7656" opacity=".35"/>`;
+  if (cut) s += `<path d="M22 76.5 Q40 71.5 58 76.5 L58 89 L22 89 Z" fill="#7a5a40" opacity=".38"/>`;
   const tuft = (x, y, f = 1) => `<path d="M${x} ${y} l${-2 * f} ${-5 * f} M${x} ${y} l0 ${-6.5 * f} M${x} ${y} l${2.2 * f} ${-4.6 * f}" fill="none" stroke="#7fa36a" stroke-width="1.4" stroke-linecap="round"/>`;
   s += tuft(9, 75.6, .9) + tuft(18, 73.6) + tuft(63, 73.8) + tuft(71, 75.8, .8);
   return s;
@@ -270,9 +276,9 @@ function pot(cut) {
 function seed(kind) {
   if (kind === 'bulb') return W('M40 77 C35 77 34 83 40 84 C46 83 45 77 40 77 Z M40 77 L40 74.5', '#e8d2b0', 1.4);
   if (kind === 'nae') return '';
-  return E2(40, 80, 2.6, 1.8, '#b08a5e', -15);
+  return E2(40, 80, 3.6, 2.5, '#c9a172', -15, 1.5);
 }
-function roots(n) { let s = ''; for (let k = 0; k < n; k++) { const a = -40 + k * (80 / Math.max(1, n - 1)); s += `<path d="M40 81 q${a / 6} 3 ${a / 4} 6" fill="none" stroke="#e8dcc8" stroke-width="1.3" stroke-linecap="round"/>`; } return s; }
+function roots(n, y0 = 81) { let s = ''; for (let k = 0; k < n; k++) { const a = -50 + k * (100 / Math.max(1, n - 1)); s += `<path d="M40 ${y0} q${a / 5} 3 ${a / 3.2} 7.5" fill="none" stroke="#f6eedf" stroke-width="1.7" stroke-linecap="round"/>`; } return s; }
 /* 葉の形（右向き。左はscale(-1,1)） */
 const LEAF = {
   round: 'M0 0 C4 -8 11 -9 14 -6 C11 -1 5 1 0 0Z',
@@ -317,8 +323,8 @@ const gbud = (x, y, s = 1) => bud(x, y, LG, s);
 /* ---- 植物ごとの8段階（0〜7）。それぞれの育ち方に合わせる ---- */
 function tree(st, flower, budCol) { // 梅・桜：苗木の木
   let s = '';
-  if (st === 0) return wood('M40 72 L40 64', 2.2) + leaf(40, 66, .4, 1, 'oval');
-  if (st === 1) return wood('M40 72 L40 62', 2.4) + leaf(40, 64, .45, 1, 'oval') + leaf(40, 66, .4, -1, 'oval');
+  if (st === 0) return wood('M40 72 L40 65', 2.2);
+  if (st === 1) return wood('M40 72 L40 61', 2.4) + leaf(40, 63, .45, 1, 'oval') + leaf(40, 66, .4, -1, 'oval');
   const h = [0, 0, 22, 28, 34, 38, 40, 42][st];
   s += wood(`M40 72 C40 ${72 - h * .5} 39 ${72 - h * .8} 40 ${72 - h}`, 3);
   if (st >= 3) s += wood(`M40 ${72 - h * .45} Q30 ${72 - h * .6} 26 ${72 - h * .8}`, 2) + wood(`M40 ${72 - h * .6} Q50 ${72 - h * .7} 54 ${72 - h * .9}`, 2);
@@ -396,7 +402,8 @@ function rosette(st, o) { // 根もとに葉が集まる（ガーベラ・ビオ
   return s;
 }
 function shrub(st) { // ポインセチア：低木。赤いのは「苞（ほう）」
-  if (st <= 1) return wood('M40 72 L40 64', 2) + leaf(40, 66, .5, 1, 'oval') + leaf(40, 67, .45, -1, 'oval');
+  if (st === 0) return wood('M40 72 L40 65', 2) + leaf(40, 66, .4, 1, 'oval', '#7fa36a');
+  if (st === 1) return wood('M40 72 L40 61', 2.2) + leaf(40, 63, .5, 1, 'oval', '#7fa36a') + leaf(40, 65, .5, -1, 'oval', '#7fa36a') + leaf(40, 68, .4, 1, 'oval', '#7fa36a');
   const h = [0, 0, 16, 22, 28, 32, 34, 36][st];
   let s = wood(`M40 72 L40 ${72 - h * .5}`, 2.6) + wood(`M40 ${72 - h * .5} Q34 ${72 - h * .75} 32 ${72 - h * .95}`, 2) + wood(`M40 ${72 - h * .5} Q46 ${72 - h * .75} 48 ${72 - h}`, 2);
   for (const [x, y, sd] of [[36, 72 - h * .6, -1], [44, 72 - h * .62, 1], [38, 72 - h * .4, -1], [42, 72 - h * .4, 1]].slice(0, st)) s += leaf(x, y, .55, sd, 'oval', '#7fa36a');
@@ -424,10 +431,31 @@ const MONTHS = {
 };
 function draw(month, st) {
   const m = MONTHS[month] || MONTHS[1];
-  const under = st <= 1 && m.start !== 'nae';
+  if (st === 0) {
+    /* 1ページ目：土だけ。じょうろで水をあげる */
+    const can = `<g transform="translate(55 44) rotate(-28)">`
+      + W('M-8 -7 H8 Q10 -7 10 -5 V7 Q10 9 8 9 H-8 Q-10 9 -10 7 V-5 Q-10 -7 -8 -7 Z', '#a9c4d6', 1.5)
+      + W('M8 -4 Q16 -6 15 4', 'none', 1.5)
+      + W('M-10 2 L-21 -6', 'none', 2.4) + W('M-24 -9 L-19 -4 L-22 -1 L-26 -6 Z', '#a9c4d6', 1.3)
+      + `<line x1="-6" y1="-1" x2="6" y2="-1" stroke="${L}" stroke-width=".8" opacity=".5"/></g>`;
+    const drops = [[33, 52], [37, 58], [41, 54], [35, 64], [40, 62], [44, 60]].map(([x, y], k) =>
+      `<path class="drop" style="animation-delay:${(k % 3) * .25}s" d="M${x} ${y - 2.6} Q${x + 1.6} ${y} ${x} ${y + 1.4} Q${x - 1.6} ${y} ${x} ${y - 2.6}Z" fill="#8fc0e0" stroke="#5a8fb8" stroke-width=".7"/>`).join('');
+    return `<svg viewBox="0 0 80 92" class="fl-svg">${pot(false)}${can}${drops}<path d="M34 72.5 q6 1.6 12 0" fill="none" stroke="#7a5a40" stroke-width="1.2" opacity=".6"/></svg>`;
+  }
+  const under = st <= 1;
   let s = pot(under);
-  if (under) { s += seed(m.start); if (st === 1) s += roots(m.start === 'bulb' ? 5 : 3) + (m.start === 'bulb' ? W('M40 74.5 L40 71', LG, 1.2) : ''); }
-  else s += `<g class="pl">${m.grow(st)}</g>`;
+  /* 育つのに大切なもの：水（1ページ）→ 栄養（2ページ）→ 日光（3〜5ページ）→ 愛情（6〜7ページ） */
+  if (st === 1) s += [[30, 84, '#e9c46a'], [49, 83, '#c9a0dc'], [34, 87, '#9bc58a'], [46, 87.5, '#e9c46a'], [26, 80, '#9bc58a'], [54, 79.5, '#c9a0dc'], [43, 85, '#f2a7b8']]
+    .map(([x, y, c]) => `<circle class="eiyo" cx="${x}" cy="${y}" r="1.5" fill="${c}" stroke="${L}" stroke-width=".6"/>`).join('');
+  if (st >= 2 && st <= 4) s += `<g class="sun" transform="translate(67 24) scale(.85)">` + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="0" y1="-8.5" x2="0" y2="-11.5" stroke="#e0a83a" stroke-width="1.5" stroke-linecap="round" transform="rotate(${a})"/>`).join('') + `<circle r="6" fill="#f6d36b" stroke="${L}" stroke-width="1.3"/></g>`;
+  if (st === 5 || st === 6) s += [[57, 30, .9, 0], [62, 42, .7, .6], [22, 34, .65, 1.1]].map(([x, y, sc, dl]) => `<path class="ai" style="animation-delay:${dl}s" transform="translate(${x} ${y}) scale(${sc})" d="M0 4 C-6 0 -5 -5 0 -2.5 C5 -5 6 0 0 4Z" fill="#f2a7b8" stroke="${L}" stroke-width="1.1"/>`).join('');
+  if (m.start === 'nae' && st <= 1) {
+    /* 苗木：1ページ目は植えたばかり（根っこの土のかたまり）、2ページ目は根が土の中に広がって新しい葉が出る */
+    s += E2(40, 80, 6, 4, '#8a6a4f', 0, 1.4) + (st === 1 ? roots(5, 82) : '') + `<g class="pl">${m.grow(st)}</g>`;
+  } else if (under) {
+    s += seed(m.start);
+    if (st === 1) s += roots(m.start === 'bulb' ? 5 : 4) + W(m.start === 'bulb' ? 'M40 74.5 L40 71.5' : 'M40 78 Q41 75 39.5 73.2', 'none', 1.5, `stroke="${LG}"`).replace(`stroke="${L}" `, '');
+  } else s += `<g class="pl">${m.grow(st)}</g>`;
   return `<svg viewBox="0 0 80 92" class="fl-svg">${s}</svg>`;
 }
 for (const k in F) { const f = F[k]; F[k] = (...a) => `<g class="fh">${f(...a)}</g>`; }
@@ -461,7 +489,11 @@ function kaika(){
  if(!reduce()){const box=document.createElement('div');box.id='hanabira';
   for(let k=0;k<12;k++){const e=document.createElement('i');e.style.left=(5+Math.random()*90)+'vw';e.style.animationDelay=(1.2+Math.random()*1.4)+'s';e.style.setProperty('--sway',(Math.random()*60-30)+'px');e.style.background=[m.col,'#f6e3c8',m.col,'#f3dc9a'][k%4];box.append(e)}
   document.body.append(box);setTimeout(()=>box.remove(),7000)}
- const a=document.createElement('div');a.id='arigato';a.innerHTML='最後まで読んでいただき、<br>ありがとうございます。';document.body.append(a);setTimeout(()=>a.remove(),4200);
+ /* 開花のことば：お礼 → LINEのおさそい（2つめは少し長めに出す） */
+ const say=(html,ms)=>{document.getElementById('arigato')?.remove();const a=document.createElement('div');a.id='arigato';a.innerHTML=html;a.style.setProperty('--out',(ms/1000-.6)+'s');document.body.append(a);return setTimeout(()=>a.remove(),ms)};
+ clearTimeout(window.__say1);clearTimeout(window.__say2);clearTimeout(window.__say3);
+ window.__say1=say('最後まで読んでいただき、<br>ありがとうございます。',3400);
+ window.__say2=setTimeout(()=>{window.__say3=say('LINE友だち追加で、<br>今度はお話に花を咲かせましょ♪',5600)},3500);
 }
 function tsukiKae(step){hanaTsuki=(hanaTsuki+11+step)%12+1;komaDraw();show(0)}
 document.getElementById('tPrev').onclick=()=>tsukiKae(-1);document.getElementById('tNext').onclick=()=>tsukiKae(1);

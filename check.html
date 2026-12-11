@@ -48,7 +48,7 @@ html[data-t=plat] button{background:#4a4540}html[data-t=plat] button.main{backgr
 
 html[data-t=kraft] body::before{content:"";position:fixed;inset:0;background:url(botanical.svg) 0 0/360px 1080px repeat;pointer-events:none;z-index:-1;opacity:.6}
 </style>
-<script>try{const T={sakura:'#e0c7c4',kraft:'#e6ddd0',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}</script>
+<script>const SP='<svg viewBox="0 0 40 40" style="display:inline-block;width:1.1em;height:1.1em;vertical-align:-.15em" aria-hidden="true"><path d="M20 38c0-8 0-14 1-20" fill="none" stroke="#3a3633" stroke-width="3.4" stroke-linecap="round"/><path d="M20 20C17 9 9 6 3 8c1 8 8 13 17 12z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 18c3-9 10-12 16-10-1 7-8 12-16 10z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/></svg>';try{const T={sakura:'#e0c7c4',kraft:'#e6ddd0',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}</script>
 </head>
 <body>
 <div class="book" id="book" aria-live="polite"></div>
@@ -71,12 +71,12 @@ const T=[
 ];
 let ans=[];const book=document.getElementById('book');
 function page(html){book.innerHTML='<section class="page on">'+html+'</section>'}
-function start(){ans=[];page(`<div class="center"><h1 style="text-align:center">スマホ代<br>かんたんチェック</h1><p style="text-align:center">6つの質問に<br>「はい」「いいえ」で答えるだけ。<br>1分でおわります🌱</p></div><div class="btns"><button class="main" id="go">はじめる</button></div><p class="note" style="margin-top:12px;text-align:center">入れた答えは、どこにも送られません。</p>`);document.getElementById('go').onclick=()=>ask(0)}
+function start(){ans=[];page(`<div class="center"><h1 style="text-align:center">スマホ代<br>かんたんチェック</h1><p style="text-align:center">6つの質問に<br>「はい」「いいえ」で答えるだけ。<br>1分でおわります${SP}</p></div><div class="btns"><button class="main" id="go">はじめる</button></div><p class="note" style="margin-top:12px;text-align:center">入れた答えは、どこにも送られません。</p>`);document.getElementById('go').onclick=()=>ask(0)}
 function ask(i){const [q,s]=Q[i];page(`<div class="no">${i+1} / ${Q.length}</div><div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div><h2>${q}</h2><p class="note">${s}</p><div class="btns"><button class="main" data-a="1">はい</button><button data-a="0">いいえ</button>${i?'<button data-b="1" style="border:0;background:none;min-height:44px;font-size:16px">← ひとつもどる</button>':''}</div>`);
  book.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.a;i+1<Q.length?ask(i+1):result()});
  const bk=book.querySelector('[data-b]');if(bk)bk.onclick=()=>ask(i-1)}
 function result(){const n=ans.reduce((a,b)=>a+b,0);
- const lv=n>=4?['見直しで、ぐっと<br>安くなるかも！','🌱🌱🌱']:n>=2?['少し見直すと、<br>お得になりそう','🌱🌱']:['今のままでも<br>なかなかバッチリ！','🌱'];
+ const lv=n>=4?['見直しで、ぐっと<br>安くなるかも！',SP+SP+SP]:n>=2?['少し見直すと、<br>お得になりそう',SP+SP]:['今のままでも<br>なかなかバッチリ！',SP];
  const tips=ans.map((a,i)=>a?`<li>${T[i]}</li>`:'').filter(Boolean).slice(0,3).join('')||'<li>毎年いちど、明細をながめるだけでも安心です</li>';
  page(`<div class="no">けっか</div><div class="meter">${lv[1]}</div><h2 style="text-align:center;font-size:23px;margin:2px 0 8px">${lv[0]}</h2><p style="font-size:15px;margin-bottom:6px">こんなヒントがあります</p><ul class="tips">${tips}</ul><p class="note">※だいたいの目安です。お得になるかは、使い方や契約によってちがいます。</p><div class="btns" style="grid-template-columns:1fr 1fr;gap:8px"><button id="again" style="font-size:16px;min-height:50px">もういちど</button><button class="main" id="about" style="font-size:16px;min-height:50px">役立つことへ</button></div>`);
  document.getElementById('again').onclick=start;document.getElementById('about').onclick=()=>location.href='otoku.html'}

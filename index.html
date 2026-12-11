@@ -67,8 +67,9 @@ button,a.btn,.can li{font-weight:400;-webkit-text-stroke:1px currentColor}
 
 html[data-t=kraft] body::before{content:"";position:fixed;inset:0;background:url(botanical.svg) 0 0/360px 1080px repeat;pointer-events:none;z-index:-1;opacity:.6}
 </style>
-</head>
+<style>.ico{overflow:visible}.ico *{stroke:#3a3633;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ico .f{fill:#3a3633;stroke:none}.ico .ck{fill:#f4a3a3;stroke:none;opacity:.85}.ico .ln{fill:none}a.big .ib{width:30px;height:30px;margin-right:8px;flex:none}.dbtn .ib{width:30px;height:30px;display:block;margin:auto}</style></head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feGaussianBlur in="d" stdDeviation=".08" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.35" result="tx"/><feComposite in="tx" in2="b" operator="in" result="txin"/><feComponentTransfer in="txin" result="txa"><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="txa"/></feMerge></filter></svg>
 <main>
  <h1>こしだ えみ（コッシ〜）</h1>
  <div class="seg" role="group" aria-label="おもて・うら"><button id="sF" aria-pressed="true">おもて</button><button id="sB" aria-pressed="false">うら</button></div>
@@ -87,7 +88,7 @@ html[data-t=kraft] body::before{content:"";position:fixed;inset:0;background:url
  </div>
 
  <p class="hint">名刺をタップしてもうら返せます</p>
- <button class="dbtn" id="dressBtn" aria-expanded="false" aria-label="きせかえ">🎨</button>
+ <button class="dbtn" id="dressBtn" aria-expanded="false" aria-label="きせかえ"><svg class="ico ib" viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wc)"><path d="M20 5.4 C9.4 5.2 4.6 13 5 20.4 C5.4 28.6 12 35 20.4 34.8 C24 34.8 25 32.4 23.4 30.2 C21.6 27.6 23.4 25 26.6 25.4 C31.4 26 35.2 23.4 35 18.2 C34.6 10.6 28.4 5.6 20 5.4Z" fill="#e9d3b0"/><circle cx="13" cy="15.6" r="2.8" fill="#ef8f99"/><circle cx="20.6" cy="11.4" r="2.8" fill="#f0b84a"/><circle cx="28" cy="15" r="2.8" fill="#abcd8e"/><circle cx="11.8" cy="24" r="2.8" fill="#9fbdd6"/></g></svg></button>
  <div id="dress" hidden>
  <div class="papers themes" role="group" aria-label="テーマをえらぶ">
   <button data-t="sakura"><i style="background:#e0c7c4"></i>さくら</button>
@@ -95,16 +96,16 @@ html[data-t=kraft] body::before{content:"";position:fixed;inset:0;background:url
   <button data-t="luxe"><i style="background:#ece5d9;border-color:#b9ae9c"></i>プレミアム</button>
   <button data-t="plat"><i style="background:#3a3633;border-color:#c9ced6"></i>プラチナ</button>
  </div>
- <button class="big" id="dressClose" style="min-height:44px;margin-top:6px;padding:6px 28px;font-size:16px">✕ とじる</button>
+ <button class="big" id="dressClose" style="min-height:44px;margin-top:6px;padding:6px 28px;font-size:16px"><svg viewBox="0 0 40 40" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px;display:inline-block" aria-hidden="true"><g filter="url(#wc)"><path d="M10.6 10.4 Q20 19.6 29.6 29.8 M29.4 10.2 Q20.4 19.8 10.4 29.6" fill="none" stroke="#3a3633" stroke-width="3.6" stroke-linecap="round"/></g></svg>とじる</button>
  </div>
  <button class="big" id="bigBtn" style="width:min(100%,360px)">QRを大きく見せる</button>
- <a class="big" href="about.html" style="background:#fff;color:#2b2724;text-decoration:none;display:flex;align-items:center;justify-content:center;width:min(100%,360px);box-sizing:border-box;padding:10px 16px;font-size:16px">📖 コッシーのこと、もっと見る</a>
- <a class="big" href="otoku.html" style="background:#fff;color:#2b2724;text-decoration:none;display:flex;align-items:center;justify-content:center;width:min(100%,360px);box-sizing:border-box;padding:10px 16px;font-size:16px">🌱 暮らしにちょっと役立つこと</a>
+ <a class="big" href="about.html" style="background:#fff;color:#2b2724;text-decoration:none;display:flex;align-items:center;justify-content:center;width:min(100%,360px);box-sizing:border-box;padding:10px 16px;font-size:16px"><svg class="ico ib" viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wc)"><path d="M20 10.4 C15.4 6.8 9.4 7 5.2 9.2 L5.4 31.4 C10 29.4 15.4 29.8 20 33 C24.6 29.8 30 29.4 34.6 31.4 L34.8 9.2 C30.6 7 24.6 6.8 20 10.4Z" fill="#fbf8f2"/><path class="ln" d="M20 10.4 L20 33 M9 15 q3.5 -1.2 7 0 M9 20 q3.5 -1.2 7 0 M9 25 q3.5 -1.2 7 0"/><path d="M27.4 23.6 C23.6 20.9 24 17.4 26.3 17.5 C27 17.5 27.3 18 27.4 18.5 C27.6 18 28 17.4 28.7 17.4 C31 17.5 30.9 20.9 27.4 23.6Z" fill="#ef8f99" stroke-width="1.3"/></g></svg>コッシーのこと、もっと見る</a>
+ <a class="big" href="otoku.html" style="background:#fff;color:#2b2724;text-decoration:none;display:flex;align-items:center;justify-content:center;width:min(100%,360px);box-sizing:border-box;padding:10px 16px;font-size:16px"><svg class="ico ib" viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wc)"><path d="M5.4 11.4 Q5.2 9.6 7 9.6 L33.2 9.3 Q35 9.4 34.8 11.2 L35 30 Q35 31.8 33.2 31.7 L7.2 32 Q5.4 32 5.4 30.2 Z" fill="#fff"/><path class="ln" d="M6.2 10.6 L20.2 22 L34 10.4 M6.4 31 L16 21.6 M33.8 31 L24.4 21.6"/><path d="M20.2 27.6 C15.8 24.4 16.2 20.2 19 20.3 C19.8 20.4 20.2 21 20.3 21.6 C20.5 21 21 20.3 21.8 20.3 C24.6 20.4 24.6 24.4 20.2 27.6Z" fill="#ef8f99" stroke-width="1.3"/></g></svg>暮らしにちょっと役立つこと</a>
 </main>
 
 <div class="sheet" id="sheet">
  <div class="panel">
-  <div class="seg" role="group" aria-label="QRコードをえらぶ"><button id="qP" aria-pressed="true">🪪 プレーリー</button><button id="qL" aria-pressed="false">💬 LINE</button></div>
+  <div class="seg" role="group" aria-label="QRコードをえらぶ"><button id="qP" aria-pressed="true"><svg class="ico ib" style="width:24px;height:24px;margin-right:6px;vertical-align:-6px;display:inline-block" viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wc)"><path d="M4.8 10.4 Q4.6 8.6 6.6 8.6 L33.4 8.3 Q35.4 8.4 35.2 10.4 L35.4 29.6 Q35.4 31.6 33.4 31.5 L6.8 31.8 Q4.8 31.8 4.9 29.8 Z" fill="#e9d3b0"/><circle cx="13.4" cy="17.4" r="4.6" fill="#f6d9c8"/><circle class="f" cx="11.8" cy="17" r=".9"/><circle class="f" cx="15" cy="17" r=".9"/><path class="ln" d="M12.4 19.1 Q13.4 20 14.4 19.1"/><path d="M7.6 27.8 Q8.2 22.4 13.4 22.4 Q18.6 22.4 19.2 27.8 Z" fill="#9fbdd6"/><path class="ln" d="M22.4 15.4 L31 15.2 M22.4 20.2 L30 20.1 M22.4 25 L28 24.9"/></g></svg>プレーリー</button><button id="qL" aria-pressed="false"><svg class="ico ib" style="width:24px;height:24px;margin-right:6px;vertical-align:-6px;display:inline-block" viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#wc)"><path d="M20 6.6 C9.8 6.6 4.8 12 5 18.8 C5.2 24.6 9.4 28.6 15.6 29.6 L12.2 35.2 L21.4 30.1 C30.4 29.6 35.4 24.8 35.2 18.4 C35 11.8 29.6 6.6 20 6.6Z" fill="#fbf8f2"/><circle class="f" cx="13.8" cy="18.6" r="1.8"/><circle class="f" cx="20.2" cy="18.6" r="1.8"/><circle class="f" cx="26.6" cy="18.6" r="1.8"/></g></svg>LINE</button></div>
   <h2 id="qT">プレーリーカード</h2>
   <div class="qbig" id="qBox"><img id="qImg" src="prairie_qr.svg" alt="QRコード"></div>
   <p class="hint">QRをタップしても切りかわります</p>

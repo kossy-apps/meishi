@@ -17,14 +17,14 @@ main{max-width:480px;margin:0 auto}
 .paper::before{content:"";position:absolute;inset:8px;background:url(frame.svg) 0 0/100% 100% no-repeat;pointer-events:none}
 h1{font-weight:400;font-size:32px;line-height:1.35;margin:0 0 6px;text-align:center;-webkit-text-stroke:1.5px currentColor}
 h2{font-weight:400;font-size:24px;line-height:1.4;margin:0 0 10px;-webkit-text-stroke:1.3px currentColor}
-.date{text-align:center;font-size:14px;color:var(--sub);-webkit-text-stroke:0;margin:0}
+.date{text-align:center;font-size:16px;color:var(--ink);-webkit-text-stroke:.5px currentColor;margin:0}
 .sprout{display:inline-block;width:.8em;height:.8em;vertical-align:-.05em}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;border:2px solid var(--char);background:var(--char);color:#fff;text-decoration:none;font-size:20px;margin-top:10px}
 a.btn.sub{background:#fff;color:var(--ink)}
 ol{margin:0;padding-left:1.3em}
 li{margin-bottom:10px}
 li b{font-weight:400;-webkit-text-stroke:1.2px currentColor}
-.note{font-size:13px;color:var(--sub);-webkit-text-stroke:0;line-height:1.6;margin-top:10px}
+.note{font-size:15px;color:var(--ink);-webkit-text-stroke:.4px currentColor;line-height:1.6;margin-top:10px}
 .big-num{text-align:center;font-size:19px;line-height:1.7;background:#fff;border:2px dashed var(--char);border-radius:14px;padding:10px;margin:8px 0 14px}
 .big-num span{font-size:28px;-webkit-text-stroke:1.5px currentColor}
 .calc{display:grid;gap:10px}
@@ -46,12 +46,12 @@ html[data-t=plat] .big-num,html[data-t=plat] .back a,html[data-t=plat] .calc inp
 html[data-t=plat] h1,html[data-t=plat] h2{text-shadow:0 0 6px rgba(255,255,255,.35)}
 
 html[data-t=kraft] body::before{content:"";position:fixed;inset:0;background:url(botanical.svg) 0 0/360px 1080px repeat;pointer-events:none;z-index:-1;opacity:.6}
-.ico{width:46px;height:46px;display:block;overflow:visible}.ico *{stroke:#3a3633;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ico .f{fill:#3a3633;stroke:none}.ico .hl{fill:#fff;stroke:none}.ico .ck{fill:#f4a3a3;stroke:none;opacity:.85}.ico .ln,.ico .sp,.ico .sp2{fill:none}.ico .sp{stroke:#f0b84a;stroke-width:1.6}.ico .sp2{stroke:#ef8f99;stroke-width:1.6}h2 .ico{display:block;width:62px;height:62px;margin:0 0 6px}a.btn .ib{width:30px;height:30px;margin-right:8px;flex:none}
+.ico{width:46px;height:46px;display:block;overflow:visible}.ico *{stroke:#3a3633;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ico .f{fill:#3a3633;stroke:none}.ico .hl{fill:#fff;stroke:none}.ico .ck{fill:#f4a3a3;stroke:none;opacity:.85}.ico .ln,.ico .sp,.ico .sp2{fill:none}.ico .sp{stroke:#f0b84a;stroke-width:1.6}.ico .sp2{stroke:#ef8f99;stroke-width:1.6}h2 .ico{display:block;width:50px;height:50px;margin:0 auto 6px}a.btn .ib{width:30px;height:30px;margin-right:8px;flex:none}
 </style>
 <script>try{const T={sakura:'#e0c7c4',kraft:'#e6ddd0',luxe:'#cfc6ba',plat:'#4a4540'};const t=localStorage.getItem('theme');if(T[t]){document.documentElement.dataset.t=t;document.documentElement.style.setProperty('--bg',T[t]);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T[t]}}catch(e){}</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feGaussianBlur in="d" stdDeviation=".2" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.35" result="tx"/><feComposite in="tx" in2="b" operator="in" result="txin"/><feComponentTransfer in="txin" result="txa"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="txa"/></feMerge></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feGaussianBlur in="d" stdDeviation=".08" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="8" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.35" result="tx"/><feComposite in="tx" in2="b" operator="in" result="txin"/><feComponentTransfer in="txin" result="txa"><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="txa"/></feMerge></filter></svg>
 <main>
  <div class="paper" style="text-align:center">
   <h1>暮らしに<br>ちょっと役立つこと<svg class="sprout" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38c0-8 0-14 1-20" fill="none" stroke="#3a3633" stroke-width="3.4" stroke-linecap="round"/><path d="M20 20C17 9 9 6 3 8c1 8 8 13 17 12z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 18c3-9 10-12 16-10-1 7-8 12-16 10z" fill="#7fae5a" stroke="#3a3633" stroke-width="2.4" stroke-linejoin="round"/></svg></h1>
